@@ -1,0 +1,100 @@
+# Jan–Mar 2027 NOAA Climate Outlook Map
+
+Single-page visualization of NOAA Climate Prediction Center's three-month
+temperature and precipitation outlook for **January–February–March 2027**
+(the JFM seasonal outlook), rendered as smooth probability contours over the
+U.S. with a Temperature/Precipitation toggle.
+
+> ⚠️ **The committed contours are still SON 2026, carried over from the Q4
+> repo. They must be re-pulled for JFM 2027 before this chart is published.**
+> See *Refreshing the outlook* below. Until then the page renders the wrong
+> season — it labels itself from `data/outlook-meta.json`, so the mismatch is
+> visible, but it is still the wrong map.
+
+This chart is one subfolder of the **Q1-2027-Charts**
+monorepo. It's a static site (no build step) — the repo workflow copies it into
+`docs/climate-map/`, so it publishes at:
+
+**Live URL:** `https://fresh-freight.github.io/Q1-2027-Charts/climate-map/`
+
+## Data source
+
+The overlay is driven by `data/outlook-temp.geojson` and
+`data/outlook-precip.geojson` — the **SON 2026** contours pulled live from
+NOAA's NWS ArcGIS service and simplified for the web:
+
+- Temp: `outlooks/cpc_sea_temp_outlk/MapServer/0` (Lead 1 = SON)
+- Precip: `outlooks/cpc_sea_precip_outlk/MapServer/0`
+- Issued **2026-08-20**.
+
+_Picking the right lead:_ CPC publishes a rolling set of three-month outlooks,
+`MapServer/0` being Lead 1 (the nearest upcoming three months) and each higher
+layer one month further out. Which layer carries JFM 2027 therefore depends on
+when you pull: from a mid-December 2026 issuance, JFM is Lead 1. **Do not
+assume a lead number — read `valid_seas` off the layer and take the one that
+says JFM 2027.**
+
+Each polygon carries `Cat` (Above / Below / EC) and `Prob` (33 / 40 / 50 — the
+lower bound of NOAA's probability band). `app.js:colorFor()` bins those to the
+brand color ramp.
+
+### Refreshing the outlook
+
+To pull JFM 2027 (or re-pull after a newer issuance), query the same ArcGIS
+layers, rename `cat`/`prob` → `Cat`/`Prob`, keep only those two fields, and
+simplify. Check `valid_seas` on the layer first and use whichever lead carries
+JFM 2027 — the commands below use `MapServer/0` (Lead 1):
+
+```bash
+Q='where=1=1&outFields=cat,prob&returnGeometry=true&outSR=4326&f=geojson'
+base='https://mapservices.weather.noaa.gov/vector/rest/services/outlooks'
+curl -s "$base/cpc_sea_temp_outlk/MapServer/0/query?$Q"   -o raw_temp.geojson
+curl -s "$base/cpc_sea_precip_outlk/MapServer/0/query?$Q" -o raw_precip.geojson
+# 1) simplify + rename fields
+npx mapshaper raw_temp.geojson   -simplify 12% keep-shapes -each 'Cat=cat, Prob=prob' -filter-fields Cat,Prob -o precision=0.01 base_temp.geojson
+npx mapshaper raw_precip.geojson -simplify 12% keep-shapes -each 'Cat=cat, Prob=prob' -filter-fields Cat,Prob -o precision=0.01 base_precip.geojson
+# 2) fix winding LAST — see WINDING note below
+node scripts/rewind-cw.cjs base_temp.geojson   data/outlook-temp.geojson
+node scripts/rewind-cw.cjs base_precip.geojson data/outlook-precip.geojson
+```
+
+Pick the layer whose `valid_seas` is the season you want (Lead 1 = nearest
+upcoming three months). Then update `data/outlook-meta.json`.
+
+### ⚠️ WINDING — the critical step
+
+`app.js` renders with `d3.geoPath`, whose spherical fill rule needs
+**clockwise exterior rings** (and counter-clockwise holes). ArcGIS/mapshaper
+output does **not** guarantee this, and getting it wrong is silent-but-fatal:
+with the wrong winding d3 fills each polygon's *complement*, or fails to
+subtract the "equal chances" holes — so the whole map floods green and the
+gray EC zones vanish. `scripts/rewind-cw.cjs` classifies exterior vs. hole
+rings by geometry (via `@mapbox/geojson-rewind`) and forces CW exteriors.
+Always run it **last**, after any mapshaper step (mapshaper can re-wind on
+output). Sanity-check: compare the rendered map against CPC's own published
+image for the same season before committing. On the Q4 temp map the
+south-central US had to read gray, not green; for JFM 2027 check whatever the
+equivalent EC zone is on CPC's published figure.
+
+## File layout
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Page skeleton — title, toggle, SVG container, attribution |
+| `styles.css` | Brand colors, layout, legend, responsive rules |
+| `data.js` | Color ramp + legend definitions |
+| `app.js` | D3 renderer: Albers USA projection, base map, contour overlay, toggle, legend |
+| `data/outlook-*.geojson` | NOAA CPC probability contours (**currently SON 2026 — re-pull for JFM 2027**) |
+| `data/outlook-meta.json` | Season label + issue date shown in the header |
+
+## Local preview
+
+No build step; serve over HTTP (D3 fetches state TopoJSON from a CDN):
+
+```bash
+npx serve .
+```
+
+## Attribution
+
+Source: NOAA Climate Prediction Center (CPC) seasonal outlook.
