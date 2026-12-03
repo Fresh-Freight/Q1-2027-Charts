@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -155,7 +154,7 @@ const FIRST_MONTH = { year: 2026, month: 1 };   // month is 1-12; 1 = January
 const spotData     = [2.81, 2.87, 2.98, 3.12, 3.36, 3.40, 3.41, 3.39, 3.62, 3.60, 3.64];
 const contractData = [2.81, 2.88, 3.10, 3.21, 3.29, 3.24, 3.29, 3.42, 3.59, 3.61, 3.59];
 
-const Y_MIN = 2.00, Y_MAX = 4.00;   // must match the y scale config below
+const Y_MIN = 2.50, Y_MAX = 3.75;   // must match the y scale config below
 
 // --- derived; no need to touch below -------------------------------------
 if (spotData.length !== contractData.length) {
@@ -272,31 +271,6 @@ new Chart(ctx, {
           },
         },
       },
-      annotation: {
-        annotations: {
-          crossover: {
-            type: 'line',
-            // Index 4 = May 2026, where spot first moves above contract.
-            // NB the two series converge after August and cross again in
-            // Sep/Oct/Nov, all within a couple of cents — this marks the first
-            // crossing, not the only one.
-            xMin: 4,
-            xMax: 4,
-            borderColor: '#eef0f2',
-            borderWidth: 1,
-            borderDash: [4, 4],
-            label: {
-              display: true,
-              content: 'Crossover',
-              position: 'start',
-              font: { family: 'Open Sans', size: 10, weight: '500' },
-              color: '#aaa',
-              backgroundColor: 'rgba(255,255,255,0.9)',
-              padding: 4,
-            },
-          },
-        },
-      },
     },
     scales: {
       x: {
@@ -309,15 +283,16 @@ new Chart(ctx, {
       },
       y: {
         // Bounds are fixed rather than auto-scaled so the gridlines stay put
-        // between refreshes. They must still clear the data: the Q3 window
-        // peaked at 3.41 and a 3.50 ceiling was fine, but this window reaches
-        // 3.61, which would have been clipped off the top with no warning.
+        // between refreshes. They must still clear the data: the Jan-Nov 2026
+        // window spans 2.81 to 3.64, so 2.50-3.75 frames it with a little room
+        // at each end. Widen these if a refresh moves outside that.
         // If a future refresh exceeds max, Chart.js draws the point outside
-        // the plot area instead of erroring — so check this when pasting.
-        min: 2.00,
-        max: 4.00,
+        // the plot area instead of erroring — the guard above the chart config
+        // logs a console error, so check the console when pasting new figures.
+        min: 2.50,
+        max: 3.75,
         ticks: {
-          stepSize: 0.50,
+          stepSize: 0.25,
           font: { family: 'Open Sans', size: 11, weight: '500' },
           color: '#aaa',
           callback: function(value) {
