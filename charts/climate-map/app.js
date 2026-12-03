@@ -1,4 +1,7 @@
-// NOAA SON 2026 (Sep–Nov) Climate Outlook map
+// NOAA JFM 2027 (Jan–Mar) Climate Outlook map
+// NOTE: the season also appears hardcoded in index.html (<title>, <h1> and the
+// map's aria-label). The subtitle under the heading is driven by
+// data/outlook-meta.json; those three are not. Update them together.
 // Renders NOAA CPC probability contour polygons directly (smooth zones that
 // flow across state boundaries the way NOAA's published seasonal outlook maps
 // do), with state outlines drawn on top as a light reference grid.

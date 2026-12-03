@@ -1,0 +1,2003 @@
+{
+  "metadata": {
+    "source": "USDA AMS Specialty Crops Movement Reports (Socrata: agtransport.usda.gov/resource/rfpn-7etz)",
+    "years": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "n_years_avg": 4,
+    "metric": "Refrigerated truck volume, Q1 (Jan-Mar) average, in millions of pounds",
+    "fetched_at": "2026-12-03T16:15:38.133337"
+  },
+  "production": {
+    "All Commodities": {
+      "Colorado": {
+        "jan": 144.32,
+        "feb": 131.82,
+        "mar": 143.37
+      },
+      "PNW": {
+        "jan": 1065.53,
+        "feb": 969.23,
+        "mar": 1038.66
+      },
+      "Great Lakes": {
+        "jan": 151.26,
+        "feb": 124.48,
+        "mar": 122.95
+      },
+      "Texas": {
+        "jan": 69.82,
+        "feb": 60.42,
+        "mar": 80.85
+      },
+      "California": {
+        "jan": 1253.94,
+        "feb": 1231.06,
+        "mar": 1394.78
+      },
+      "Florida": {
+        "jan": 345.03,
+        "feb": 369.52,
+        "mar": 464.4
+      },
+      "Mexico-Arizona": {
+        "jan": 707.97,
+        "feb": 691.21,
+        "mar": 739.93
+      },
+      "Mexico-Texas": {
+        "jan": 1256.94,
+        "feb": 1182.03,
+        "mar": 1359.16
+      },
+      "Mexico-California": {
+        "jan": 320.01,
+        "feb": 307.19,
+        "mar": 377.72
+      },
+      "Mid-Atlantic": {
+        "jan": 16.6,
+        "feb": 15.32,
+        "mar": 15.59
+      },
+      "New York": {
+        "jan": 65.45,
+        "feb": 55.83,
+        "mar": 50.84
+      },
+      "Mexico-New Mexico": {
+        "jan": 28.01,
+        "feb": 12.87,
+        "mar": 8.86
+      },
+      "Southeast": {
+        "jan": 39.4,
+        "feb": 33.31,
+        "mar": 47.78
+      },
+      "Arizona": {
+        "jan": 519.83,
+        "feb": 517.91,
+        "mar": 596.31
+      }
+    },
+    "Potatoes": {
+      "Colorado": {
+        "jan": 129.21,
+        "feb": 121.44,
+        "mar": 138.23
+      },
+      "PNW": {
+        "jan": 338.2,
+        "feb": 306.43,
+        "mar": 343.57
+      },
+      "Great Lakes": {
+        "jan": 105.6,
+        "feb": 87.85,
+        "mar": 88.45
+      },
+      "Texas": {
+        "jan": 21.38,
+        "feb": 18.58,
+        "mar": 19.87
+      },
+      "California": {
+        "jan": 23.47,
+        "feb": 25.9,
+        "mar": 23.93
+      },
+      "Florida": {
+        "jan": 0.0,
+        "feb": 20.37,
+        "mar": 49.85
+      }
+    },
+    "Oranges": {
+      "Texas": {
+        "jan": 11.95,
+        "feb": 10.6,
+        "mar": 5.48
+      },
+      "Mexico-Arizona": {
+        "jan": 11.92,
+        "feb": 12.42,
+        "mar": 16.53
+      },
+      "Mexico-Texas": {
+        "jan": 3.4,
+        "feb": 2.47,
+        "mar": 4.23
+      },
+      "Florida": {
+        "jan": 13.19,
+        "feb": 13.38,
+        "mar": 17.21
+      },
+      "California": {
+        "jan": 464.03,
+        "feb": 464.03,
+        "mar": 464.03
+      },
+      "Mexico-California": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      }
+    },
+    "Apples": {
+      "PNW": {
+        "jan": 347.85,
+        "feb": 328.15,
+        "mar": 373.86
+      },
+      "Mid-Atlantic": {
+        "jan": 16.6,
+        "feb": 15.32,
+        "mar": 15.59
+      },
+      "Great Lakes": {
+        "jan": 37.57,
+        "feb": 28.93,
+        "mar": 28.4
+      },
+      "New York": {
+        "jan": 37.02,
+        "feb": 33.89,
+        "mar": 37.04
+      },
+      "California": {
+        "jan": 1.48,
+        "feb": 0.24,
+        "mar": 0.0
+      }
+    },
+    "Onions, Dry": {
+      "PNW": {
+        "jan": 297.07,
+        "feb": 267.11,
+        "mar": 262.39
+      },
+      "Great Lakes": {
+        "jan": 8.09,
+        "feb": 7.7,
+        "mar": 6.1
+      },
+      "New York": {
+        "jan": 25.55,
+        "feb": 20.16,
+        "mar": 11.63
+      },
+      "Mexico-Texas": {
+        "jan": 10.77,
+        "feb": 46.72,
+        "mar": 99.46
+      },
+      "Mexico-California": {
+        "jan": 2.09,
+        "feb": 2.74,
+        "mar": 4.78
+      },
+      "Mexico-Arizona": {
+        "jan": 1.05,
+        "feb": 0.83,
+        "mar": 1.02
+      },
+      "California": {
+        "jan": 5.43,
+        "feb": 5.08,
+        "mar": 5.48
+      },
+      "Colorado": {
+        "jan": 15.11,
+        "feb": 10.38,
+        "mar": 5.14
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.11,
+        "feb": 0.16,
+        "mar": 0.11
+      },
+      "Texas": {
+        "jan": 0.0,
+        "feb": 0.84,
+        "mar": 26.04
+      }
+    },
+    "Tangerines": {
+      "Mexico-Arizona": {
+        "jan": 1.99,
+        "feb": 1.81,
+        "mar": 0.15
+      },
+      "Florida": {
+        "jan": 7.09,
+        "feb": 1.92,
+        "mar": 0.25
+      },
+      "California": {
+        "jan": 257.58,
+        "feb": 256.54,
+        "mar": 258.14
+      },
+      "Mexico-Texas": {
+        "jan": 0.14,
+        "feb": 0.25,
+        "mar": 0.08
+      }
+    },
+    "Avocados": {
+      "Florida": {
+        "jan": 1.04,
+        "feb": 0.05,
+        "mar": 0.0
+      },
+      "Mexico-Texas": {
+        "jan": 250.75,
+        "feb": 221.06,
+        "mar": 249.94
+      },
+      "Mexico-Arizona": {
+        "jan": 3.23,
+        "feb": 3.25,
+        "mar": 3.83
+      },
+      "Mexico-California": {
+        "jan": 1.89,
+        "feb": 1.27,
+        "mar": 1.92
+      },
+      "California": {
+        "jan": 3.49,
+        "feb": 4.05,
+        "mar": 17.69
+      }
+    },
+    "Strawberries": {
+      "Florida": {
+        "jan": 49.19,
+        "feb": 82.14,
+        "mar": 76.54
+      },
+      "Mexico-Texas": {
+        "jan": 85.75,
+        "feb": 83.32,
+        "mar": 49.85
+      },
+      "Mexico-California": {
+        "jan": 21.59,
+        "feb": 29.39,
+        "mar": 57.09
+      },
+      "California": {
+        "jan": 18.98,
+        "feb": 30.43,
+        "mar": 100.98
+      },
+      "Mexico-Arizona": {
+        "jan": 0.08,
+        "feb": 0.11,
+        "mar": 0.02
+      },
+      "Southeast": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.39
+      }
+    },
+    "Peppers, Bell Type": {
+      "Florida": {
+        "jan": 27.97,
+        "feb": 26.18,
+        "mar": 32.34
+      },
+      "Mexico-Texas": {
+        "jan": 79.23,
+        "feb": 64.91,
+        "mar": 68.4
+      },
+      "Mexico-Arizona": {
+        "jan": 117.55,
+        "feb": 102.88,
+        "mar": 103.97
+      },
+      "Mexico-California": {
+        "jan": 4.19,
+        "feb": 1.8,
+        "mar": 1.51
+      },
+      "California": {
+        "jan": 2.36,
+        "feb": 0.0,
+        "mar": 0.0
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      }
+    },
+    "Tomatoes, Plum Type": {
+      "Florida": {
+        "jan": 32.63,
+        "feb": 25.43,
+        "mar": 20.2
+      },
+      "Mexico-Texas": {
+        "jan": 84.07,
+        "feb": 82.3,
+        "mar": 82.77
+      },
+      "Mexico-Arizona": {
+        "jan": 70.09,
+        "feb": 92.15,
+        "mar": 102.6
+      },
+      "Mexico-California": {
+        "jan": 27.51,
+        "feb": 5.62,
+        "mar": 5.31
+      }
+    },
+    "Cucumbers": {
+      "Florida": {
+        "jan": 1.37,
+        "feb": 0.58,
+        "mar": 9.75
+      },
+      "Mexico-Texas": {
+        "jan": 61.82,
+        "feb": 67.82,
+        "mar": 70.35
+      },
+      "Mexico-Arizona": {
+        "jan": 144.49,
+        "feb": 115.25,
+        "mar": 120.93
+      },
+      "Mexico-California": {
+        "jan": 6.85,
+        "feb": 6.82,
+        "mar": 8.96
+      }
+    },
+    "Tomatoes": {
+      "Florida": {
+        "jan": 69.15,
+        "feb": 60.33,
+        "mar": 61.16
+      },
+      "Mexico-Texas": {
+        "jan": 76.28,
+        "feb": 73.86,
+        "mar": 79.38
+      },
+      "Mexico-Arizona": {
+        "jan": 44.99,
+        "feb": 52.57,
+        "mar": 53.8
+      },
+      "Mexico-California": {
+        "jan": 7.43,
+        "feb": 1.74,
+        "mar": 0.83
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.14,
+        "feb": 0.09,
+        "mar": 0.03
+      }
+    },
+    "Lettuce, Romaine": {
+      "Arizona": {
+        "jan": 124.18,
+        "feb": 117.27,
+        "mar": 130.38
+      },
+      "California": {
+        "jan": 30.99,
+        "feb": 28.33,
+        "mar": 47.09
+      },
+      "Florida": {
+        "jan": 4.18,
+        "feb": 3.85,
+        "mar": 3.8
+      },
+      "Mexico-California": {
+        "jan": 16.57,
+        "feb": 14.79,
+        "mar": 16.34
+      },
+      "Mexico-Texas": {
+        "jan": 2.89,
+        "feb": 3.08,
+        "mar": 3.46
+      },
+      "Mexico-Arizona": {
+        "jan": 7.16,
+        "feb": 6.72,
+        "mar": 7.11
+      }
+    },
+    "Lemons": {
+      "Mexico-Arizona": {
+        "jan": 0.88,
+        "feb": 0.44,
+        "mar": 0.54
+      },
+      "Mexico-Texas": {
+        "jan": 4.71,
+        "feb": 2.2,
+        "mar": 1.65
+      },
+      "California": {
+        "jan": 182.36,
+        "feb": 182.36,
+        "mar": 182.36
+      },
+      "Mexico-California": {
+        "jan": 0.0,
+        "feb": 0.02,
+        "mar": 0.0
+      }
+    },
+    "Lettuce, Iceberg": {
+      "Arizona": {
+        "jan": 124.78,
+        "feb": 110.64,
+        "mar": 121.66
+      },
+      "California": {
+        "jan": 25.95,
+        "feb": 25.31,
+        "mar": 37.85
+      },
+      "Florida": {
+        "jan": 6.43,
+        "feb": 6.64,
+        "mar": 7.74
+      },
+      "Mexico-California": {
+        "jan": 2.57,
+        "feb": 1.77,
+        "mar": 1.43
+      },
+      "Mexico-Texas": {
+        "jan": 11.68,
+        "feb": 10.55,
+        "mar": 13.77
+      },
+      "Mexico-Arizona": {
+        "jan": 3.79,
+        "feb": 4.19,
+        "mar": 5.76
+      }
+    },
+    "Lettuce, Processed": {
+      "Arizona": {
+        "jan": 121.75,
+        "feb": 157.09,
+        "mar": 207.31
+      }
+    },
+    "Celery": {
+      "Florida": {
+        "jan": 15.06,
+        "feb": 15.47,
+        "mar": 13.7
+      },
+      "California": {
+        "jan": 62.17,
+        "feb": 46.46,
+        "mar": 54.64
+      },
+      "Arizona": {
+        "jan": 48.1,
+        "feb": 45.56,
+        "mar": 44.42
+      },
+      "Mexico-California": {
+        "jan": 6.37,
+        "feb": 7.61,
+        "mar": 8.76
+      },
+      "Mexico-Texas": {
+        "jan": 12.12,
+        "feb": 9.68,
+        "mar": 10.76
+      },
+      "Mexico-Arizona": {
+        "jan": 3.09,
+        "feb": 2.95,
+        "mar": 4.18
+      }
+    },
+    "Broccoli": {
+      "Arizona": {
+        "jan": 21.74,
+        "feb": 18.08,
+        "mar": 17.88
+      },
+      "California": {
+        "jan": 19.81,
+        "feb": 17.1,
+        "mar": 27.33
+      },
+      "Mexico-California": {
+        "jan": 12.93,
+        "feb": 11.17,
+        "mar": 11.16
+      },
+      "Mexico-Texas": {
+        "jan": 56.41,
+        "feb": 49.44,
+        "mar": 50.24
+      },
+      "Mexico-Arizona": {
+        "jan": 11.16,
+        "feb": 10.0,
+        "mar": 10.74
+      },
+      "Florida": {
+        "jan": 2.21,
+        "feb": 5.5,
+        "mar": 5.4
+      },
+      "Southeast": {
+        "jan": 0.45,
+        "feb": 0.16,
+        "mar": 0.0
+      },
+      "Texas": {
+        "jan": 0.22,
+        "feb": 0.23,
+        "mar": 0.0
+      }
+    },
+    "Limes": {
+      "Mexico-Texas": {
+        "jan": 110.1,
+        "feb": 80.08,
+        "mar": 82.62
+      },
+      "Mexico-Arizona": {
+        "jan": 1.82,
+        "feb": 1.12,
+        "mar": 0.79
+      },
+      "Mexico-California": {
+        "jan": 15.99,
+        "feb": 12.6,
+        "mar": 12.94
+      }
+    },
+    "Cabbage": {
+      "Arizona": {
+        "jan": 14.94,
+        "feb": 14.07,
+        "mar": 18.1
+      },
+      "Florida": {
+        "jan": 35.9,
+        "feb": 36.88,
+        "mar": 63.79
+      },
+      "Texas": {
+        "jan": 13.56,
+        "feb": 10.51,
+        "mar": 11.96
+      },
+      "New York": {
+        "jan": 2.88,
+        "feb": 1.78,
+        "mar": 2.17
+      },
+      "California": {
+        "jan": 14.33,
+        "feb": 12.04,
+        "mar": 12.91
+      },
+      "Mexico-California": {
+        "jan": 4.98,
+        "feb": 3.8,
+        "mar": 4.88
+      },
+      "Mexico-Texas": {
+        "jan": 7.88,
+        "feb": 6.64,
+        "mar": 7.68
+      },
+      "Mexico-Arizona": {
+        "jan": 2.73,
+        "feb": 3.14,
+        "mar": 3.52
+      },
+      "Southeast": {
+        "jan": 4.41,
+        "feb": 0.76,
+        "mar": 0.4
+      }
+    },
+    "Watermelons": {
+      "Mexico-Arizona": {
+        "jan": 47.15,
+        "feb": 41.59,
+        "mar": 44.98
+      },
+      "Mexico-California": {
+        "jan": 2.83,
+        "feb": 2.29,
+        "mar": 3.12
+      },
+      "Mexico-Texas": {
+        "jan": 57.98,
+        "feb": 44.15,
+        "mar": 62.65
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 3.76
+      },
+      "Florida": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 4.46
+      }
+    },
+    "Corn, Sweet": {
+      "Florida": {
+        "jan": 33.13,
+        "feb": 26.31,
+        "mar": 44.96
+      },
+      "Mexico-California": {
+        "jan": 11.18,
+        "feb": 11.54,
+        "mar": 13.97
+      },
+      "Mexico-Arizona": {
+        "jan": 22.24,
+        "feb": 18.9,
+        "mar": 22.23
+      },
+      "Mexico-Texas": {
+        "jan": 3.6,
+        "feb": 3.27,
+        "mar": 4.41
+      },
+      "California": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 16.76
+      }
+    },
+    "Pears": {
+      "PNW": {
+        "jan": 82.41,
+        "feb": 67.54,
+        "mar": 58.84
+      }
+    },
+    "Cauliflower": {
+      "Arizona": {
+        "jan": 26.74,
+        "feb": 19.76,
+        "mar": 20.09
+      },
+      "California": {
+        "jan": 18.08,
+        "feb": 14.77,
+        "mar": 22.8
+      },
+      "Mexico-Texas": {
+        "jan": 8.04,
+        "feb": 7.78,
+        "mar": 7.41
+      },
+      "Mexico-Arizona": {
+        "jan": 0.94,
+        "feb": 1.07,
+        "mar": 1.05
+      },
+      "Mexico-California": {
+        "jan": 3.37,
+        "feb": 3.0,
+        "mar": 3.17
+      }
+    },
+    "Tomatoes, Grape Type": {
+      "Florida": {
+        "jan": 5.78,
+        "feb": 5.1,
+        "mar": 5.31
+      },
+      "Mexico-Texas": {
+        "jan": 23.18,
+        "feb": 22.12,
+        "mar": 24.04
+      },
+      "Mexico-Arizona": {
+        "jan": 15.88,
+        "feb": 19.56,
+        "mar": 19.38
+      },
+      "Mexico-California": {
+        "jan": 1.63,
+        "feb": 0.65,
+        "mar": 0.57
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.06,
+        "feb": 0.07,
+        "mar": 0.09
+      }
+    },
+    "Grapefruit": {
+      "Texas": {
+        "jan": 19.62,
+        "feb": 16.76,
+        "mar": 14.19
+      },
+      "Mexico-Arizona": {
+        "jan": 1.85,
+        "feb": 2.05,
+        "mar": 2.36
+      },
+      "Mexico-Texas": {
+        "jan": 0.07,
+        "feb": 0.06,
+        "mar": 0.06
+      },
+      "Florida": {
+        "jan": 12.99,
+        "feb": 12.43,
+        "mar": 9.18
+      },
+      "California": {
+        "jan": 16.91,
+        "feb": 16.91,
+        "mar": 16.91
+      }
+    },
+    "Peppers, Jalapeno": {
+      "Florida": {
+        "jan": 0.98,
+        "feb": 0.64,
+        "mar": 0.78
+      },
+      "Mexico-Arizona": {
+        "jan": 21.13,
+        "feb": 19.98,
+        "mar": 19.66
+      },
+      "Mexico-Texas": {
+        "jan": 13.45,
+        "feb": 12.97,
+        "mar": 14.62
+      },
+      "Mexico-California": {
+        "jan": 5.24,
+        "feb": 5.15,
+        "mar": 5.44
+      },
+      "Mexico-New Mexico": {
+        "jan": 2.42,
+        "feb": 3.39,
+        "mar": 2.79
+      }
+    },
+    "Carrots": {
+      "Mexico-California": {
+        "jan": 3.01,
+        "feb": 2.71,
+        "mar": 2.94
+      },
+      "Mexico-Texas": {
+        "jan": 27.97,
+        "feb": 31.24,
+        "mar": 37.32
+      },
+      "Mexico-Arizona": {
+        "jan": 0.88,
+        "feb": 2.64,
+        "mar": 4.16
+      },
+      "Southeast": {
+        "jan": 3.75,
+        "feb": 2.4,
+        "mar": 7.13
+      }
+    },
+    "Asparagus": {
+      "Mexico-California": {
+        "jan": 9.74,
+        "feb": 32.42,
+        "mar": 44.93
+      },
+      "Mexico-Arizona": {
+        "jan": 1.13,
+        "feb": 11.28,
+        "mar": 22.98
+      },
+      "Mexico-Texas": {
+        "jan": 0.05,
+        "feb": 0.0,
+        "mar": 0.02
+      }
+    },
+    "Onions, Green": {
+      "California": {
+        "jan": 0.05,
+        "feb": 0.01,
+        "mar": 0.03
+      },
+      "Mexico-California": {
+        "jan": 30.9,
+        "feb": 26.79,
+        "mar": 33.04
+      },
+      "Mexico-Texas": {
+        "jan": 5.02,
+        "feb": 4.66,
+        "mar": 6.15
+      },
+      "Mexico-Arizona": {
+        "jan": 3.39,
+        "feb": 3.04,
+        "mar": 3.92
+      },
+      "Southeast": {
+        "jan": 0.79,
+        "feb": 0.0,
+        "mar": 0.0
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.04
+      }
+    },
+    "Lettuce, Other": {
+      "Mexico-California": {
+        "jan": 4.0,
+        "feb": 3.33,
+        "mar": 4.17
+      },
+      "Mexico-Texas": {
+        "jan": 27.66,
+        "feb": 26.48,
+        "mar": 31.6
+      },
+      "Mexico-Arizona": {
+        "jan": 5.9,
+        "feb": 6.34,
+        "mar": 7.65
+      }
+    },
+    "Sweet Potatoes": {
+      "Southeast": {
+        "jan": 28.77,
+        "feb": 29.68,
+        "mar": 39.46
+      },
+      "California": {
+        "jan": 5.1,
+        "feb": 4.73,
+        "mar": 5.84
+      }
+    },
+    "Papaya": {
+      "Mexico-California": {
+        "jan": 12.24,
+        "feb": 11.64,
+        "mar": 13.03
+      },
+      "Mexico-Texas": {
+        "jan": 23.22,
+        "feb": 22.66,
+        "mar": 27.43
+      }
+    },
+    "Tomatillos": {
+      "Mexico-Arizona": {
+        "jan": 5.9,
+        "feb": 5.14,
+        "mar": 5.36
+      },
+      "Mexico-California": {
+        "jan": 14.06,
+        "feb": 11.34,
+        "mar": 12.62
+      },
+      "Mexico-Texas": {
+        "jan": 17.99,
+        "feb": 14.21,
+        "mar": 16.16
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.35,
+        "feb": 0.79,
+        "mar": 0.99
+      }
+    },
+    "Cilantro": {
+      "Arizona": {
+        "jan": 6.3,
+        "feb": 5.36,
+        "mar": 5.42
+      },
+      "Texas": {
+        "jan": 1.42,
+        "feb": 1.55,
+        "mar": 1.79
+      },
+      "Florida": {
+        "jan": 0.11,
+        "feb": 0.1,
+        "mar": 0.11
+      },
+      "Mexico-California": {
+        "jan": 6.22,
+        "feb": 5.59,
+        "mar": 5.87
+      },
+      "Mexico-Texas": {
+        "jan": 15.29,
+        "feb": 13.57,
+        "mar": 15.1
+      },
+      "Mexico-Arizona": {
+        "jan": 0.34,
+        "feb": 0.41,
+        "mar": 0.43
+      },
+      "California": {
+        "jan": 2.14,
+        "feb": 2.64,
+        "mar": 3.2
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.01,
+        "mar": 0.01
+      }
+    },
+    "Squash, Zucchini": {
+      "Florida": {
+        "jan": 5.03,
+        "feb": 7.0,
+        "mar": 8.59
+      },
+      "Mexico-Arizona": {
+        "jan": 29.3,
+        "feb": 20.21,
+        "mar": 15.94
+      },
+      "Mexico-Texas": {
+        "jan": 1.57,
+        "feb": 1.31,
+        "mar": 0.61
+      },
+      "Mexico-California": {
+        "jan": 0.83,
+        "feb": 0.71,
+        "mar": 0.77
+      }
+    },
+    "Bananas": {
+      "Mexico-Texas": {
+        "jan": 23.63,
+        "feb": 21.19,
+        "mar": 25.3
+      },
+      "Mexico-Arizona": {
+        "jan": 2.79,
+        "feb": 1.91,
+        "mar": 2.1
+      },
+      "Mexico-California": {
+        "jan": 4.05,
+        "feb": 4.1,
+        "mar": 4.12
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.08,
+        "feb": 0.15,
+        "mar": 0.11
+      }
+    },
+    "Raspberries": {
+      "Mexico-Texas": {
+        "jan": 20.88,
+        "feb": 18.25,
+        "mar": 23.79
+      },
+      "Mexico-California": {
+        "jan": 7.64,
+        "feb": 6.21,
+        "mar": 6.25
+      },
+      "California": {
+        "jan": 1.11,
+        "feb": 1.28,
+        "mar": 2.28
+      },
+      "Mexico-Arizona": {
+        "jan": 0.04,
+        "feb": 0.02,
+        "mar": 0.05
+      }
+    },
+    "Mangoes": {
+      "Mexico-Texas": {
+        "jan": 2.87,
+        "feb": 12.44,
+        "mar": 47.91
+      },
+      "Mexico-Arizona": {
+        "jan": 0.67,
+        "feb": 6.65,
+        "mar": 16.09
+      },
+      "Mexico-California": {
+        "jan": 0.05,
+        "feb": 0.16,
+        "mar": 0.18
+      }
+    },
+    "Clementines": {
+      "California": {
+        "jan": 28.63,
+        "feb": 24.92,
+        "mar": 25.84
+      }
+    },
+    "Eggplant": {
+      "Florida": {
+        "jan": 2.11,
+        "feb": 1.72,
+        "mar": 1.24
+      },
+      "Mexico-Arizona": {
+        "jan": 19.52,
+        "feb": 17.35,
+        "mar": 20.45
+      },
+      "Mexico-California": {
+        "jan": 0.47,
+        "feb": 0.42,
+        "mar": 0.46
+      },
+      "Mexico-Texas": {
+        "jan": 4.69,
+        "feb": 3.96,
+        "mar": 4.36
+      }
+    },
+    "Blackberries": {
+      "Mexico-California": {
+        "jan": 2.07,
+        "feb": 2.44,
+        "mar": 3.26
+      },
+      "Mexico-Texas": {
+        "jan": 21.86,
+        "feb": 20.55,
+        "mar": 22.57
+      },
+      "California": {
+        "jan": 1.62,
+        "feb": 1.02,
+        "mar": 0.77
+      },
+      "Mexico-Arizona": {
+        "jan": 0.02,
+        "feb": 0.0,
+        "mar": 0.02
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      }
+    },
+    "Brussels Sprouts": {
+      "California": {
+        "jan": 6.56,
+        "feb": 3.41,
+        "mar": 3.09
+      },
+      "Arizona": {
+        "jan": 0.35,
+        "feb": 0.37,
+        "mar": 0.37
+      },
+      "Mexico-California": {
+        "jan": 9.49,
+        "feb": 17.91,
+        "mar": 20.21
+      },
+      "Mexico-Arizona": {
+        "jan": 0.96,
+        "feb": 4.15,
+        "mar": 6.72
+      },
+      "Mexico-Texas": {
+        "jan": 0.44,
+        "feb": 0.27,
+        "mar": 0.28
+      }
+    },
+    "Blueberries": {
+      "Mexico-Texas": {
+        "jan": 11.81,
+        "feb": 17.93,
+        "mar": 29.1
+      },
+      "California": {
+        "jan": 0.27,
+        "feb": 0.55,
+        "mar": 1.44
+      },
+      "Mexico-California": {
+        "jan": 1.27,
+        "feb": 2.91,
+        "mar": 5.43
+      },
+      "Mexico-Arizona": {
+        "jan": 0.07,
+        "feb": 0.23,
+        "mar": 0.79
+      },
+      "Florida": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 2.09
+      }
+    },
+    "Peppers, Other": {
+      "Mexico-Arizona": {
+        "jan": 5.05,
+        "feb": 4.14,
+        "mar": 4.01
+      },
+      "Mexico-Texas": {
+        "jan": 9.84,
+        "feb": 7.96,
+        "mar": 9.21
+      },
+      "Mexico-New Mexico": {
+        "jan": 10.31,
+        "feb": 3.11,
+        "mar": 0.39
+      },
+      "Mexico-California": {
+        "jan": 5.1,
+        "feb": 4.4,
+        "mar": 4.17
+      }
+    },
+    "Beans": {
+      "Mexico-Arizona": {
+        "jan": 13.8,
+        "feb": 12.05,
+        "mar": 11.28
+      },
+      "Mexico-California": {
+        "jan": 5.21,
+        "feb": 4.12,
+        "mar": 4.15
+      },
+      "Mexico-Texas": {
+        "jan": 4.62,
+        "feb": 4.85,
+        "mar": 3.53
+      },
+      "Florida": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.8
+      }
+    },
+    "Tangelos": {
+      "California": {
+        "jan": 20.4,
+        "feb": 20.4,
+        "mar": 20.55
+      },
+      "Florida": {
+        "jan": 1.05,
+        "feb": 0.1,
+        "mar": 0.0
+      }
+    },
+    "Spinach": {
+      "Arizona": {
+        "jan": 11.86,
+        "feb": 11.14,
+        "mar": 11.69
+      },
+      "Texas": {
+        "jan": 0.08,
+        "feb": 0.09,
+        "mar": 0.11
+      },
+      "California": {
+        "jan": 2.87,
+        "feb": 2.93,
+        "mar": 3.1
+      },
+      "Mexico-California": {
+        "jan": 1.28,
+        "feb": 1.17,
+        "mar": 0.93
+      },
+      "Mexico-Arizona": {
+        "jan": 3.05,
+        "feb": 3.05,
+        "mar": 2.88
+      },
+      "Mexico-Texas": {
+        "jan": 1.23,
+        "feb": 1.2,
+        "mar": 1.19
+      }
+    },
+    "Lettuce, Green Leaf": {
+      "Arizona": {
+        "jan": 13.95,
+        "feb": 13.94,
+        "mar": 15.06
+      },
+      "California": {
+        "jan": 3.74,
+        "feb": 3.63,
+        "mar": 4.73
+      },
+      "Florida": {
+        "jan": 0.46,
+        "feb": 0.42,
+        "mar": 0.5
+      }
+    },
+    "Satsuma": {
+      "California": {
+        "jan": 17.46,
+        "feb": 17.46,
+        "mar": 17.46
+      }
+    },
+    "Vegetables Other": {
+      "Mexico-California": {
+        "jan": 3.94,
+        "feb": 3.34,
+        "mar": 3.68
+      },
+      "Mexico-Texas": {
+        "jan": 10.03,
+        "feb": 8.71,
+        "mar": 9.19
+      },
+      "Mexico-Arizona": {
+        "jan": 2.89,
+        "feb": 2.17,
+        "mar": 2.55
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.03,
+        "feb": 0.03,
+        "mar": 0.04
+      }
+    },
+    "Peppers, Anaheim": {
+      "Mexico-Arizona": {
+        "jan": 3.38,
+        "feb": 3.31,
+        "mar": 3.07
+      },
+      "Mexico-California": {
+        "jan": 0.61,
+        "feb": 0.45,
+        "mar": 0.46
+      },
+      "Mexico-Texas": {
+        "jan": 5.07,
+        "feb": 3.32,
+        "mar": 1.67
+      },
+      "Florida": {
+        "jan": 0.01,
+        "feb": 0.03,
+        "mar": 0.03
+      },
+      "Mexico-New Mexico": {
+        "jan": 14.5,
+        "feb": 4.94,
+        "mar": 0.37
+      }
+    },
+    "Beans, Round Green Type": {
+      "Florida": {
+        "jan": 11.54,
+        "feb": 10.46,
+        "mar": 15.51
+      },
+      "Mexico-Texas": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.11
+      }
+    },
+    "Squash, Grey": {
+      "Mexico-Arizona": {
+        "jan": 10.24,
+        "feb": 10.35,
+        "mar": 11.74
+      },
+      "Mexico-Texas": {
+        "jan": 1.23,
+        "feb": 1.15,
+        "mar": 0.81
+      },
+      "Mexico-California": {
+        "jan": 0.01,
+        "feb": 0.06,
+        "mar": 0.0
+      }
+    },
+    "Radishes": {
+      "Florida": {
+        "jan": 1.99,
+        "feb": 1.79,
+        "mar": 2.32
+      },
+      "Texas": {
+        "jan": 0.2,
+        "feb": 0.13,
+        "mar": 0.16
+      },
+      "Mexico-California": {
+        "jan": 7.92,
+        "feb": 6.55,
+        "mar": 7.32
+      },
+      "Mexico-Texas": {
+        "jan": 1.85,
+        "feb": 1.58,
+        "mar": 1.63
+      },
+      "Mexico-Arizona": {
+        "jan": 0.31,
+        "feb": 0.13,
+        "mar": 0.07
+      },
+      "California": {
+        "jan": 0.15,
+        "feb": 0.45,
+        "mar": 0.22
+      }
+    },
+    "Squash, Butternut": {
+      "Mexico-Arizona": {
+        "jan": 11.87,
+        "feb": 12.02,
+        "mar": 8.32
+      },
+      "Mexico-Texas": {
+        "jan": 0.07,
+        "feb": 0.01,
+        "mar": 0.11
+      },
+      "Mexico-California": {
+        "jan": 0.43,
+        "feb": 0.29,
+        "mar": 0.28
+      },
+      "Florida": {
+        "jan": 0.06,
+        "feb": 0.02,
+        "mar": 0.0
+      }
+    },
+    "Cactus Leaf (nopales)": {
+      "Mexico-California": {
+        "jan": 4.32,
+        "feb": 4.91,
+        "mar": 6.37
+      },
+      "Mexico-Texas": {
+        "jan": 4.43,
+        "feb": 4.96,
+        "mar": 6.36
+      },
+      "Mexico-Arizona": {
+        "jan": 0.05,
+        "feb": 0.04,
+        "mar": 0.1
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      }
+    },
+    "Peppers, Poblano": {
+      "Florida": {
+        "jan": 0.27,
+        "feb": 0.16,
+        "mar": 0.26
+      },
+      "Mexico-Arizona": {
+        "jan": 4.14,
+        "feb": 4.63,
+        "mar": 4.69
+      },
+      "Mexico-Texas": {
+        "jan": 4.1,
+        "feb": 4.31,
+        "mar": 4.59
+      },
+      "Mexico-California": {
+        "jan": 1.33,
+        "feb": 1.15,
+        "mar": 1.64
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.13,
+        "mar": 0.09
+      }
+    },
+    "Royal Mandarin": {
+      "California": {
+        "jan": 8.54,
+        "feb": 8.54,
+        "mar": 8.54
+      },
+      "Mexico-Arizona": {
+        "jan": 1.08,
+        "feb": 3.13,
+        "mar": 0.53
+      },
+      "Mexico-Texas": {
+        "jan": 0.03,
+        "feb": 0.18,
+        "mar": 0.05
+      }
+    },
+    "Peppers, Serrano": {
+      "Mexico-Arizona": {
+        "jan": 3.01,
+        "feb": 2.51,
+        "mar": 2.56
+      },
+      "Florida": {
+        "jan": 0.07,
+        "feb": 0.02,
+        "mar": 0.02
+      },
+      "Mexico-California": {
+        "jan": 2.79,
+        "feb": 2.77,
+        "mar": 2.99
+      },
+      "Mexico-Texas": {
+        "jan": 4.37,
+        "feb": 4.03,
+        "mar": 4.49
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.01,
+        "feb": 0.0,
+        "mar": 0.04
+      }
+    },
+    "Bok Choy": {
+      "Texas": {
+        "jan": 0.09,
+        "feb": 0.04,
+        "mar": 0.05
+      },
+      "Arizona": {
+        "jan": 0.77,
+        "feb": 0.63,
+        "mar": 0.92
+      },
+      "Mexico-Arizona": {
+        "jan": 1.54,
+        "feb": 1.43,
+        "mar": 1.12
+      },
+      "Mexico-California": {
+        "jan": 1.63,
+        "feb": 1.64,
+        "mar": 1.44
+      },
+      "Mexico-Texas": {
+        "jan": 5.85,
+        "feb": 4.5,
+        "mar": 4.76
+      },
+      "California": {
+        "jan": 0.4,
+        "feb": 0.39,
+        "mar": 0.34
+      },
+      "Florida": {
+        "jan": 0.25,
+        "feb": 0.5,
+        "mar": 0.66
+      }
+    },
+    "Jicama": {
+      "Mexico-California": {
+        "jan": 5.14,
+        "feb": 5.65,
+        "mar": 6.35
+      },
+      "Mexico-Texas": {
+        "jan": 3.6,
+        "feb": 3.51,
+        "mar": 4.58
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      },
+      "Mexico-Arizona": {
+        "jan": 0.01,
+        "feb": 0.01,
+        "mar": 0.03
+      }
+    },
+    "Squash, Yellow Straightneck": {
+      "Florida": {
+        "jan": 2.5,
+        "feb": 2.95,
+        "mar": 4.46
+      },
+      "Mexico-Arizona": {
+        "jan": 8.05,
+        "feb": 5.33,
+        "mar": 4.19
+      },
+      "Mexico-Texas": {
+        "jan": 0.3,
+        "feb": 0.37,
+        "mar": 0.12
+      },
+      "Mexico-California": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      }
+    },
+    "Pineapples": {
+      "Mexico-Texas": {
+        "jan": 6.45,
+        "feb": 8.2,
+        "mar": 10.68
+      },
+      "Mexico-California": {
+        "jan": 0.15,
+        "feb": 0.3,
+        "mar": 0.48
+      },
+      "Mexico-Arizona": {
+        "jan": 0.29,
+        "feb": 0.35,
+        "mar": 0.36
+      }
+    },
+    "Chayote": {
+      "Mexico-California": {
+        "jan": 4.33,
+        "feb": 3.78,
+        "mar": 4.02
+      },
+      "Mexico-Texas": {
+        "jan": 4.66,
+        "feb": 4.54,
+        "mar": 4.9
+      }
+    },
+    "Chinese Cabbage": {
+      "Texas": {
+        "jan": 0.21,
+        "feb": 0.0,
+        "mar": 0.02
+      },
+      "Arizona": {
+        "jan": 2.92,
+        "feb": 2.76,
+        "mar": 1.64
+      },
+      "California": {
+        "jan": 2.0,
+        "feb": 1.34,
+        "mar": 0.88
+      },
+      "Mexico-California": {
+        "jan": 1.97,
+        "feb": 2.58,
+        "mar": 3.3
+      },
+      "Mexico-Texas": {
+        "jan": 1.89,
+        "feb": 1.58,
+        "mar": 2.1
+      },
+      "Mexico-Arizona": {
+        "jan": 0.04,
+        "feb": 0.04,
+        "mar": 0.04
+      },
+      "Florida": {
+        "jan": 0.21,
+        "feb": 0.24,
+        "mar": 0.39
+      }
+    },
+    "Honeydews": {
+      "Mexico-California": {
+        "jan": 0.11,
+        "feb": 0.03,
+        "mar": 0.03
+      },
+      "Mexico-Texas": {
+        "jan": 1.08,
+        "feb": 0.7,
+        "mar": 0.6
+      },
+      "Mexico-Arizona": {
+        "jan": 9.24,
+        "feb": 7.1,
+        "mar": 7.19
+      }
+    },
+    "Greens, Kale": {
+      "Arizona": {
+        "jan": 1.45,
+        "feb": 1.24,
+        "mar": 1.37
+      },
+      "Texas": {
+        "jan": 1.09,
+        "feb": 1.09,
+        "mar": 1.18
+      },
+      "California": {
+        "jan": 1.09,
+        "feb": 1.68,
+        "mar": 1.85
+      },
+      "Mexico-California": {
+        "jan": 2.71,
+        "feb": 2.64,
+        "mar": 2.58
+      },
+      "Mexico-Texas": {
+        "jan": 0.06,
+        "feb": 0.05,
+        "mar": 0.05
+      },
+      "Mexico-Arizona": {
+        "jan": 0.97,
+        "feb": 1.04,
+        "mar": 1.08
+      },
+      "Southeast": {
+        "jan": 1.23,
+        "feb": 0.31,
+        "mar": 0.4
+      },
+      "Florida": {
+        "jan": 0.03,
+        "feb": 0.03,
+        "mar": 0.05
+      }
+    },
+    "Tomatoes, Cherry": {
+      "Florida": {
+        "jan": 0.86,
+        "feb": 0.76,
+        "mar": 0.95
+      },
+      "Mexico-Texas": {
+        "jan": 5.98,
+        "feb": 3.6,
+        "mar": 3.24
+      },
+      "Mexico-Arizona": {
+        "jan": 1.47,
+        "feb": 1.55,
+        "mar": 1.44
+      },
+      "Mexico-California": {
+        "jan": 1.03,
+        "feb": 0.7,
+        "mar": 0.73
+      }
+    },
+    "Squash": {
+      "Mexico-California": {
+        "jan": 2.29,
+        "feb": 1.49,
+        "mar": 0.89
+      },
+      "Mexico-Texas": {
+        "jan": 2.48,
+        "feb": 1.94,
+        "mar": 1.09
+      },
+      "Mexico-Arizona": {
+        "jan": 3.59,
+        "feb": 5.34,
+        "mar": 2.97
+      },
+      "Florida": {
+        "jan": 0.01,
+        "feb": 0.0,
+        "mar": 0.0
+      }
+    },
+    "Squash, Spaghetti": {
+      "Mexico-Arizona": {
+        "jan": 6.46,
+        "feb": 7.85,
+        "mar": 6.54
+      },
+      "Mexico-California": {
+        "jan": 0.08,
+        "feb": 0.15,
+        "mar": 0.2
+      },
+      "Florida": {
+        "jan": 0.18,
+        "feb": 0.02,
+        "mar": 0.0
+      },
+      "Mexico-Texas": {
+        "jan": 0.15,
+        "feb": 0.11,
+        "mar": 0.05
+      }
+    },
+    "Artichokes": {
+      "California": {
+        "jan": 4.39,
+        "feb": 6.13,
+        "mar": 5.72
+      },
+      "Mexico-California": {
+        "jan": 1.16,
+        "feb": 1.27,
+        "mar": 1.21
+      },
+      "Mexico-Texas": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      },
+      "Mexico-Arizona": {
+        "jan": 0.28,
+        "feb": 0.22,
+        "mar": 0.08
+      }
+    },
+    "Squash, Kabocha": {
+      "Mexico-Arizona": {
+        "jan": 5.77,
+        "feb": 6.09,
+        "mar": 6.4
+      },
+      "Mexico-California": {
+        "jan": 0.24,
+        "feb": 0.24,
+        "mar": 0.23
+      },
+      "Mexico-Texas": {
+        "jan": 0.03,
+        "feb": 0.07,
+        "mar": 0.0
+      }
+    },
+    "Peppers, Mixed Mini Sweet Types": {
+      "Mexico-Arizona": {
+        "jan": 4.99,
+        "feb": 4.75,
+        "mar": 4.7
+      },
+      "Mexico-Texas": {
+        "jan": 1.17,
+        "feb": 1.07,
+        "mar": 1.16
+      },
+      "Mexico-California": {
+        "jan": 0.5,
+        "feb": 0.13,
+        "mar": 0.07
+      }
+    },
+    "Coconuts": {
+      "Mexico-California": {
+        "jan": 2.47,
+        "feb": 2.28,
+        "mar": 2.81
+      },
+      "Mexico-Texas": {
+        "jan": 3.19,
+        "feb": 2.59,
+        "mar": 4.7
+      },
+      "Mexico-New Mexico": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      },
+      "Mexico-Arizona": {
+        "jan": 0.0,
+        "feb": 0.02,
+        "mar": 0.04
+      }
+    },
+    "Miscellaneous Asian Vegetables": {
+      "California": {
+        "jan": 0.0,
+        "feb": 0.0,
+        "mar": 0.0
+      },
+      "Mexico-Arizona": {
+        "jan": 0.28,
+        "feb": 0.21,
+        "mar": 0.14
+      },
+      "Mexico-California": {
+        "jan": 2.01,
+        "feb": 2.65,
+        "mar": 1.93
+      },
+      "Mexico-Texas": {
+        "jan": 3.91,
+        "feb": 3.49,
+        "mar": 2.66
+      }
+    }
+  },
+  "commodities": [
+    "All Commodities",
+    "Potatoes",
+    "Oranges",
+    "Apples",
+    "Onions, Dry",
+    "Tangerines",
+    "Avocados",
+    "Strawberries",
+    "Peppers, Bell Type",
+    "Tomatoes, Plum Type",
+    "Cucumbers",
+    "Tomatoes",
+    "Lettuce, Romaine",
+    "Lemons",
+    "Lettuce, Iceberg",
+    "Lettuce, Processed",
+    "Celery",
+    "Broccoli",
+    "Limes",
+    "Cabbage",
+    "Watermelons",
+    "Corn, Sweet",
+    "Pears",
+    "Cauliflower",
+    "Tomatoes, Grape Type",
+    "Grapefruit",
+    "Peppers, Jalapeno",
+    "Carrots",
+    "Asparagus",
+    "Onions, Green",
+    "Lettuce, Other",
+    "Sweet Potatoes",
+    "Papaya",
+    "Tomatillos",
+    "Cilantro",
+    "Squash, Zucchini",
+    "Bananas",
+    "Raspberries",
+    "Mangoes",
+    "Clementines",
+    "Eggplant",
+    "Blackberries",
+    "Brussels Sprouts",
+    "Blueberries",
+    "Peppers, Other",
+    "Beans",
+    "Tangelos",
+    "Spinach",
+    "Lettuce, Green Leaf",
+    "Satsuma",
+    "Vegetables Other",
+    "Peppers, Anaheim",
+    "Beans, Round Green Type",
+    "Squash, Grey",
+    "Radishes",
+    "Squash, Butternut",
+    "Cactus Leaf (nopales)",
+    "Peppers, Poblano",
+    "Royal Mandarin",
+    "Peppers, Serrano",
+    "Bok Choy",
+    "Jicama",
+    "Squash, Yellow Straightneck",
+    "Pineapples",
+    "Chayote",
+    "Chinese Cabbage",
+    "Honeydews",
+    "Greens, Kale",
+    "Tomatoes, Cherry",
+    "Squash",
+    "Squash, Spaghetti",
+    "Artichokes",
+    "Squash, Kabocha",
+    "Peppers, Mixed Mini Sweet Types",
+    "Coconuts",
+    "Miscellaneous Asian Vegetables"
+  ],
+  "regions": [
+    "Arizona",
+    "California",
+    "Colorado",
+    "Florida",
+    "Great Lakes",
+    "Mexico-Arizona",
+    "Mexico-California",
+    "Mexico-New Mexico",
+    "Mexico-Texas",
+    "Mid-Atlantic",
+    "New York",
+    "PNW",
+    "Southeast",
+    "Texas"
+  ],
+  "known_regions": [
+    "Arizona",
+    "California",
+    "Colorado",
+    "Florida",
+    "Great Lakes",
+    "Mexico-Arizona",
+    "Mexico-California",
+    "Mexico-New Mexico",
+    "Mexico-Texas",
+    "Mid-Atlantic",
+    "New York",
+    "PNW",
+    "Southeast",
+    "Texas"
+  ]
+}

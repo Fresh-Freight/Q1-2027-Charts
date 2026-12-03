@@ -1,7 +1,7 @@
 {
-  "issueDate": "2026-08-20",
-  "validSeason": "SON 2026",
-  "validSeasonLabel": "September–October–November 2026",
-  "source": "NOAA CPC Seasonal Outlook via NWS ArcGIS (outlooks/cpc_sea_temp_outlk & cpc_sea_precip_outlk, Lead 1 = SON)",
-  "note": "Nearest-term three-month outlook available at launch. Unmodified NOAA CPC probability contours (cat/prob); geometry simplified for web with mapshaper; winding normalized to CW for d3."
+  "issueDate": "2026-11-19",
+  "validSeason": "JFM 2027",
+  "validSeasonLabel": "January–February–March 2027",
+  "source": "NOAA CPC Seasonal Outlook via NWS ArcGIS (outlooks/cpc_sea_temp_outlk & cpc_sea_precip_outlk, Lead 2 = JFM 2027)",
+  "note": "Unmodified NOAA CPC probability contours (cat/prob); geometry simplified for web with mapshaper; winding normalized to CW for d3. Lead 2 carries JFM 2027 for the 2026-11-19 issuance — read valid_seas off the layer rather than assuming a lead number."
 }

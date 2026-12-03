@@ -13,7 +13,7 @@ Seeded from **Q4-Reefer-Perishable-Forecast-Charts-2026**. The Q4 repo stays as 
 | `charts/usda-commodity-heatmap` | Q1 reefer volume heat map by USDA region | USDA AMS (Socrata `rfpn-7etz`) | ✅ re-windowed to Q1; refreshes in CI |
 | `charts/usda-truck-availability` | Q1 reefer truck availability by USDA region | USDA AMS (Socrata `acar-e3r8`) | ✅ re-windowed to Q1; refreshes in CI |
 | `charts/diesel-price-outlook` | Diesel actuals vs. STEO forecast | EIA v2 API | ✅ fetches at page load; no change needed |
-| `charts/climate-map` | NOAA CPC seasonal outlook | NOAA CPC | ⚠️ **contours are still SON 2026 — re-pull for JFM 2027** |
+| `charts/climate-map` | NOAA CPC seasonal outlook | NOAA CPC | ✅ JFM 2027 contours pulled 2026-12-03 |
 | `charts/reefer-rates` | Spot vs. contract reefer rates | DAT RateView (hand-entered) | ⚠️ **still Sep 2025 – Sep 2026 — re-pull from DAT** |
 | `charts/reefer-load-to-truck-ratio` | Reefer load-to-truck ratio | DAT Trendlines (hand-entered) | ⚠️ **still 2024/2025/2026 — re-pull and roll to 2025/2026/2027** |
 
@@ -23,13 +23,14 @@ Charts fall into three shapes: **fetched at build time** (Python — commodity h
 
 ## Before the first publish
 
-The two USDA charts refresh themselves on the first workflow run. **The other three do not** — three of the six charts carry Q4 2026 data until someone updates them by hand:
+Four of the six charts are on real Q1 2027 data. **Two are not**, and they carry Q4 2026 figures until someone updates them by hand:
 
-1. **`reefer-rates`** — roll `FIRST_MONTH` forward and paste a fresh 13-month spot/contract window from DAT RateView.
-2. **`reefer-load-to-truck-ratio`** — re-pull from DAT Trendlines, drop `data2024`, add `data2027`, and make 2027 the dark current-year line.
-3. **`climate-map`** — re-pull the JFM 2027 probability contours from NOAA's ArcGIS service. Read `valid_seas` off the layer rather than assuming a lead number, and run the winding fix last.
+1. **`reefer-rates`** — roll `FIRST_MONTH` forward and paste a fresh 13-month spot/contract window from DAT RateView. Still shows Sep 2025 – Sep 2026.
+2. **`reefer-load-to-truck-ratio`** — re-pull from DAT Trendlines. Still shows 2024/2025/2026. Decide whether to roll the plotted years to 2025/2026/2027; at the start of Q1 the 2027 line would be empty and fill in as months close.
 
-Each chart's own README has the exact procedure. Every one of these pages labels its own period on screen, so a stale chart is visible rather than silently wrong — but it is still the wrong chart to publish.
+Both are hand-transcribed from a paid DAT subscription, so neither can be automated. Each chart's README has the exact edit block. Both pages label their own months on screen, so a stale chart is visible rather than silently wrong — but it is still the wrong chart to publish.
+
+The USDA charts refetch on every workflow run, so they stay current by themselves. The climate map is a committed data pull and needs a manual re-pull only if CPC issues a newer JFM 2027 outlook before publication.
 
 ## How it publishes
 

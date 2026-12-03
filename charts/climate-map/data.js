@@ -1,9 +1,10 @@
 // Color ramp + legend definitions for the NOAA CPC seasonal outlook map.
 //
 // The map itself is driven entirely by the NOAA CPC contour polygons in
-// data/outlook-temp.geojson and data/outlook-precip.geojson (the SON 2026
-// Lead-1 seasonal outlook, pulled from NOAA's NWS ArcGIS service and
-// simplified for web). Each polygon carries a Cat field
+// data/outlook-temp.geojson and data/outlook-precip.geojson (the JFM 2027
+// seasonal outlook, which was Lead 2 in the 2026-11-19 issuance — the lead
+// number shifts month to month, so read valid_seas off the layer rather than
+// assuming one; pulled from NOAA's NWS ArcGIS service and simplified for web). Each polygon carries a Cat field
 // (Above / Below / EC) and a Prob field whose value is the LOWER bound of the
 // NOAA probability band (33 → 33–40%, 40 → 40–50%, 50 → 50–60%, …).
 //
