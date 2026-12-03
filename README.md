@@ -14,23 +14,23 @@ Seeded from **Q4-Reefer-Perishable-Forecast-Charts-2026**. The Q4 repo stays as 
 | `charts/usda-truck-availability` | Q1 reefer truck availability by USDA region | USDA AMS (Socrata `acar-e3r8`) | ✅ re-windowed to Q1; refreshes in CI |
 | `charts/diesel-price-outlook` | Diesel actuals vs. STEO forecast | EIA v2 API | ✅ fetches at page load; no change needed |
 | `charts/climate-map` | NOAA CPC seasonal outlook | NOAA CPC | ✅ JFM 2027 contours pulled 2026-12-03 |
-| `charts/reefer-rates` | Spot vs. contract reefer rates | DAT RateView (hand-entered) | ⚠️ **still Sep 2025 – Sep 2026 — re-pull from DAT** |
-| `charts/reefer-load-to-truck-ratio` | Reefer load-to-truck ratio | DAT Trendlines (hand-entered) | ⚠️ **still 2024/2025/2026 — re-pull and roll to 2025/2026/2027** |
+| `charts/reefer-rates` | Spot vs. contract reefer rates | DAT iQ (hand-entered) | ✅ Jan–Nov 2026, pulled 2026-12-03 |
+| `charts/reefer-load-to-truck-ratio` | Reefer load-to-truck ratio | DAT Trendlines (hand-entered) | ✅ 2024/2025/2026 thru Nov, pulled 2026-12-03 |
 
 The Q4-only charts (`christmas-tree-map`, `turkey-map`) were not carried over. They remain in the Q4 2026 repo.
 
 Charts fall into three shapes: **fetched at build time** (Python — commodity heatmap, truck availability), **static with committed data** (JS + GeoJSON — climate map), and **fully hand-entered** (a single `index.html` — reefer rates, load-to-truck). Diesel is its own shape: a static page that calls the EIA API in the browser, with the key injected into the staged copy at deploy time.
 
-## Before the first publish
+## Keeping the data current
 
-Four of the six charts are on real Q1 2027 data. **Two are not**, and they carry Q4 2026 figures until someone updates them by hand:
+All six charts are on Q1 2027 data as of 2026-12-03. They do not all stay that way by themselves:
 
-1. **`reefer-rates`** — roll `FIRST_MONTH` forward and paste a fresh 13-month spot/contract window from DAT RateView. Still shows Sep 2025 – Sep 2026.
-2. **`reefer-load-to-truck-ratio`** — re-pull from DAT Trendlines. Still shows 2024/2025/2026. Decide whether to roll the plotted years to 2025/2026/2027; at the start of Q1 the 2027 line would be empty and fill in as months close.
+- **`usda-commodity-heatmap`, `usda-truck-availability`** — refetch from USDA on every workflow run. Nothing to do.
+- **`diesel-price-outlook`** — calls EIA in the browser on page load, so it is current whenever someone opens it. Its baked fallback (used only when EIA is unreachable) was refreshed 2026-12-03 and will drift.
+- **`climate-map`** — a committed data pull. CPC reissues monthly; re-pull if a newer JFM 2027 outlook lands before publication.
+- **`reefer-rates`, `reefer-load-to-truck-ratio`** — hand-transcribed from a paid DAT subscription with no public API, so they cannot be automated. **Re-pull both close to publication**: each currently ends at November 2026, and December closes soon.
 
-Both are hand-transcribed from a paid DAT subscription, so neither can be automated. Each chart's README has the exact edit block. Both pages label their own months on screen, so a stale chart is visible rather than silently wrong — but it is still the wrong chart to publish.
-
-The USDA charts refetch on every workflow run, so they stay current by themselves. The climate map is a committed data pull and needs a manual re-pull only if CPC issues a newer JFM 2027 outlook before publication.
+Each chart's README has its exact source, the marked edit block, and the gotchas for reading values out of DAT.
 
 ## How it publishes
 

@@ -11,18 +11,24 @@ monorepo. It's a static page (no build step) — the repo workflow copies it int
 
 ---
 
-> ⚠️ **Carried over from the Q4 2026 repo and NOT yet refreshed for Q1 2027.**
-> The committed series are **2024 / 2025 / 2026**, with 2026 ending at the last
-> month DAT had closed in September. For Q1 2027 the three plotted years should
-> become **2025 / 2026 / 2027**: drop `data2024`, shift the others down, add a
-> `data2027` of twelve `null`s, and update the three dataset `label` and
-> `borderColor` entries so 2027 is the dark current-year line.
-
 ## Data source
 
-**DAT Trendlines, national reefer load-to-truck ratio.** DAT is subscription-only
-with no public API, so these figures are **transcribed by hand** each quarter.
-Current series pulled 2026-09-02.
+**DAT Trendlines, national reefer load-to-truck ratio** — the public page at
+https://www.dat.com/trendlines, Load-to-Truck Ratio section, Equipment Type:
+Reefer. Figures are **transcribed by hand** each quarter. Current series pulled
+**2026-12-03**; 2026 runs through November, December is not yet plotted.
+
+> **Hover each point for its tooltip** — the public page prints no data labels.
+>
+> **Mixed precision is deliberate.** The public tooltip gives one decimal; the
+> 2024/2025 values and Jan–Aug 2026 came from an earlier pull with two. All 32
+> of those were re-checked on 2026-12-03 and agree to one decimal, so DAT has
+> revised nothing. Don't round the two-decimal figures down to match. For two
+> decimals on newer months, use DAT iQ (Market Conditions) instead.
+
+**Still to decide:** whether the three plotted years roll to **2025 / 2026 /
+2027**. They haven't yet, because at this pull 2027 had no closed months and
+would have plotted as an empty line. See *Starting a new year* below.
 
 All three series live in one marked block near the top of the `<script>` in
 `index.html`, and the page guards itself at runtime rather than trusting the paste.

@@ -1,8 +1,8 @@
 # Reefer Spot vs. Contract Rates — DAT
 
 National average refrigerated **spot and contract rates per mile, including fuel
-surcharge**, over a rolling 13-month window. Mirrors the window DAT's own
-Trendlines chart uses.
+surcharge**, over a rolling monthly window ending at DAT's last closed month.
+Currently **Jan–Nov 2026**.
 
 This chart is one subfolder of the **Q1-2027-Charts**
 monorepo. It's a static page (no build step) — the repo workflow copies it into
@@ -12,17 +12,22 @@ monorepo. It's a static page (no build step) — the repo workflow copies it int
 
 ---
 
-> ⚠️ **Carried over from the Q4 2026 repo and NOT yet refreshed for Q1 2027.**
-> The committed series still runs **Sep 2025 – Sep 2026**. Roll `FIRST_MONTH`
-> forward and paste a fresh 13-month window from DAT before this chart is
-> published. The page derives its month labels from `FIRST_MONTH`, so the stale
-> window is visible on the chart — but it is still the wrong window.
-
 ## Data source
 
-**DAT RateView / Trendlines, National Reefer Rates.** DAT is subscription-only
-with no public API, so these figures are **transcribed by hand** each quarter.
-Current series pulled 2026-09-02.
+**DAT iQ dashboard — National Rate, Equipment Type: Reefer.** DAT is
+subscription-only with no public API, so these figures are **transcribed by
+hand** each quarter. Current series pulled **2026-12-03** (page "Updated
+12/3/2026"), using **Broker Spot** and **Shipper Contract**, both *including*
+fuel surcharge — not the "without Fuel" variants.
+
+> **Read the values from the hover tooltip, not the printed labels.** Where the
+> two lines run close, DAT draws one label over the other. Reading the labels
+> on the 2026-12-03 pull misattributed four months to the wrong series
+> (August, September, October and February were all wrong by a cent or two).
+> Hovering a point shows both series' values for that month, unambiguously.
+
+The window ends at the last **closed** month. December 2026 was three days old
+at this pull and is deliberately excluded.
 
 Because the numbers are hand-entered, everything the chart needs lives in one
 marked block near the top of the `<script>` in `index.html`, and the page guards
