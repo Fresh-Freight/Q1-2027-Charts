@@ -110,7 +110,7 @@
   <div class="header-row">
     <h1>Reefer Rates</h1>
   </div>
-  <div class="subtitle">National average rates per mile (incl. fuel surcharges) &mdash; trailing 13 months</div>
+  <div class="subtitle">National average rates per mile (incl. fuel surcharges) &mdash; Jan&ndash;Nov 2026</div>
 
   <div class="legend-row">
     <div class="legend-item">
@@ -134,21 +134,26 @@
 //
 // This is a rolling window: it must end at DAT's most recent *closed* month at
 // publication, not at a fixed month. To roll it forward, set FIRST_MONTH to the
-// new starting month and paste the two series. Axis labels and tooltip labels
+// new starting month and paste the two series. The length is whatever DAT's
+// chart gives you -- currently 11 months -- so update the subtitle above if the
+// span changes. Axis labels and tooltip labels
 // are both derived from FIRST_MONTH, so there is nothing else to keep in sync.
 //
 // Both series must have the same length. Values are national average $/mile
 // including fuel surcharge (DAT RateView).
 // ---------------------------------------------------------------------------
-const FIRST_MONTH = { year: 2025, month: 9 };   // month is 1-12; 9 = September
+const FIRST_MONTH = { year: 2026, month: 1 };   // month is 1-12; 1 = January
 
-// Pulled from DAT Trendlines National Reefer Rates, 2026-09-02. DAT's own
-// chart is a rolling 13 months, which is what this window mirrors.
-// NOTE: the final point (Sep 2026) is an open month and will be revised. When
-// the Q3 report pulled this series in June, its last two months later moved by
-// a cent each. Re-pull before publication and update the tail.
-const spotData     = [2.44, 2.49, 2.54, 2.71, 2.81, 2.87, 2.98, 3.12, 3.36, 3.40, 3.41, 3.38, 3.43];
-const contractData = [2.77, 2.77, 2.81, 2.79, 2.81, 2.88, 3.10, 3.22, 3.29, 3.25, 3.29, 3.42, 3.61];
+// Pulled from the DAT iQ dashboard (National Rate, Equipment Type: Reefer,
+// Broker Spot and Shipper Contract both including fuel surcharge), page
+// 'Updated 12/3/2026'. Every value was read from the chart's hover tooltip
+// rather than its printed labels: where the two lines run close, DAT draws one
+// label over the other, and reading them off the chart misattributed four
+// months.
+// Window ends at November, the last CLOSED month. December 2026 was three days
+// old at the pull and is deliberately excluded.
+const spotData     = [2.81, 2.87, 2.98, 3.12, 3.36, 3.40, 3.41, 3.39, 3.62, 3.60, 3.64];
+const contractData = [2.81, 2.88, 3.10, 3.21, 3.29, 3.24, 3.29, 3.42, 3.59, 3.61, 3.59];
 
 const Y_MIN = 2.00, Y_MAX = 4.00;   // must match the y scale config below
 
@@ -271,8 +276,12 @@ new Chart(ctx, {
         annotations: {
           crossover: {
             type: 'line',
-            xMin: 7,
-            xMax: 7,
+            // Index 4 = May 2026, where spot first moves above contract.
+            // NB the two series converge after August and cross again in
+            // Sep/Oct/Nov, all within a couple of cents — this marks the first
+            // crossing, not the only one.
+            xMin: 4,
+            xMax: 4,
             borderColor: '#eef0f2',
             borderWidth: 1,
             borderDash: [4, 4],

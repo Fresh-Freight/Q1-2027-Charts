@@ -145,13 +145,21 @@ const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 // To refresh: replace the nulls in the current-year series with real values,
 // left to right, one per closed month.
 // ---------------------------------------------------------------------------
-// Pulled from DAT Trendlines Reefer Demand & Capacity, 2026-09-02. All 24
-// values across 2024 and 2025, plus Jan-May 2026, re-read identical to the
-// previous pull; Jun-Aug 2026 are new. Sep 2026 onward is not yet plotted by
-// DAT (the current-year line ends at the last closed month), so it stays null.
+// Pulled from DAT Trendlines (Load-to-Truck Ratio, Equipment Type: Reefer),
+// 2026-12-03, by hovering each point for its tooltip. Sep-Nov 2026 are new;
+// December 2026 is not yet plotted by DAT, so it stays null.
+//
+// MIXED PRECISION, deliberately. The 2024/2025 values and Jan-Aug 2026 came
+// from an earlier pull that had two decimals; the public Trendlines tooltip
+// only gives one. Every one of those earlier values was re-checked against
+// this pull and agrees to one decimal (18.08 -> 18.1, 13.47 -> 13.5, and so
+// on), so nothing has been revised by DAT. The two-decimal figures are kept
+// rather than rounded down to match -- do not "tidy" them to one decimal.
+// For two decimals on the newer months, DAT iQ (Market Conditions) rather
+// than the public Trendlines page is the source.
 const data2024 = [8.16, 4.45, 4.83, 4.78, 6.28, 7.03, 6.40, 5.95, 5.01, 5.85, 5.82, 8.76];
 const data2025 = [11.38, 7.83, 7.12, 8.29, 10.67, 10.30, 11.80, 10.36, 10.95, 11.29, 10.88, 16.72];
-const data2026 = [18.08, 17.23, 17.48, 13.47, 20.39, 19.97, 19.21, 20.02, null, null, null, null];
+const data2026 = [18.08, 17.23, 17.48, 13.47, 20.39, 19.97, 19.21, 20.02, 19.2, 15.8, 18.1, null];
 
 const Y_MIN = 0, Y_MAX = 22;   // must match the y scale config below
 
