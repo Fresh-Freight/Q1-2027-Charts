@@ -602,27 +602,48 @@ const PADD_LABELS = {
   SCA: 'California'
 };
 
+// Weekly national retail diesel, so the fallback path feeds the same shape
+// the live EIA call does; the chart aggregates these into months itself.
 const FALLBACK_ACTUALS = [
-  {period:'2025-06',value:3.553},{period:'2025-07',value:3.790},{period:'2025-08',value:3.717},
-  {period:'2025-09',value:3.746},{period:'2025-10',value:3.616},{period:'2025-11',value:3.812},
-  {period:'2025-12',value:3.607},{period:'2026-01',value:3.477},{period:'2026-02',value:3.688},
-  {period:'2026-03',value:4.859},{period:'2026-04',value:5.597},{period:'2026-05',value:5.554},
-  {period:'2026-06',value:5.280}
+  {period:'2025-09-01',value:3.734},{period:'2025-09-08',value:3.766},{period:'2025-09-15',value:3.739},
+  {period:'2025-09-22',value:3.749},{period:'2025-09-29',value:3.754},{period:'2025-10-06',value:3.711},
+  {period:'2025-10-13',value:3.665},{period:'2025-10-20',value:3.620},{period:'2025-10-27',value:3.718},
+  {period:'2025-11-03',value:3.753},{period:'2025-11-10',value:3.837},{period:'2025-11-17',value:3.868},
+  {period:'2025-11-24',value:3.831},{period:'2025-12-01',value:3.758},{period:'2025-12-08',value:3.665},
+  {period:'2025-12-15',value:3.607},{period:'2025-12-22',value:3.544},{period:'2025-12-29',value:3.500},
+  {period:'2026-01-05',value:3.477},{period:'2026-01-12',value:3.459},{period:'2026-01-19',value:3.530},
+  {period:'2026-01-26',value:3.624},{period:'2026-02-02',value:3.681},{period:'2026-02-09',value:3.688},
+  {period:'2026-02-16',value:3.711},{period:'2026-02-23',value:3.809},{period:'2026-03-02',value:3.897},
+  {period:'2026-03-09',value:4.859},{period:'2026-03-16',value:5.071},{period:'2026-03-23',value:5.375},
+  {period:'2026-03-30',value:5.401},{period:'2026-04-06',value:5.643},{period:'2026-04-13',value:5.608},
+  {period:'2026-04-20',value:5.403},{period:'2026-04-27',value:5.351},{period:'2026-05-04',value:5.640},
+  {period:'2026-05-11',value:5.639},{period:'2026-05-18',value:5.596},{period:'2026-05-25',value:5.523},
+  {period:'2026-06-01',value:5.350},{period:'2026-06-08',value:5.210},{period:'2026-06-15',value:5.059},
+  {period:'2026-06-22',value:4.832},{period:'2026-06-29',value:4.668},{period:'2026-07-06',value:4.578},
+  {period:'2026-07-13',value:4.796},{period:'2026-07-20',value:5.134},{period:'2026-07-27',value:5.313},
+  {period:'2026-08-03',value:5.348},{period:'2026-08-10',value:5.257},{period:'2026-08-17',value:5.454},
+  {period:'2026-08-24',value:5.652},{period:'2026-08-31',value:5.599},{period:'2026-09-07',value:5.967},
+  {period:'2026-09-14',value:6.285},{period:'2026-09-21',value:6.529},{period:'2026-09-28',value:6.382},
+  {period:'2026-10-05',value:6.199},{period:'2026-10-12',value:6.179},{period:'2026-10-19',value:6.276},
+  {period:'2026-10-26',value:6.352},{period:'2026-11-02',value:6.292},{period:'2026-11-09',value:6.127},
+  {period:'2026-11-16',value:5.937},{period:'2026-11-23',value:5.695},{period:'2026-11-30',value:5.474}
 ];
 const FALLBACK_FORECAST = [
-  {period:'2025-06',value:3.60},{period:'2025-07',value:3.78},{period:'2025-08',value:3.74},{period:'2025-09',value:3.75},
-  {period:'2025-10',value:3.68},{period:'2025-11',value:3.82},{period:'2025-12',value:3.61},
-  {period:'2026-01',value:3.52},{period:'2026-02',value:3.72},{period:'2026-03',value:4.92},
-  {period:'2026-04',value:5.50},{period:'2026-05',value:5.60},{period:'2026-06',value:5.50},
-  {period:'2026-07',value:5.33},{period:'2026-08',value:5.15},{period:'2026-09',value:5.00},
-  {period:'2026-10',value:4.90},{period:'2026-11',value:4.84},{period:'2026-12',value:4.63}
+  {period:'2025-09',value:3.75},{period:'2025-10',value:3.68},{period:'2025-11',value:3.82},{period:'2025-12',value:3.61},
+  {period:'2026-01',value:3.52},{period:'2026-02',value:3.72},{period:'2026-03',value:4.92},{period:'2026-04',value:5.50},
+  {period:'2026-05',value:5.60},{period:'2026-06',value:5.02},{period:'2026-07',value:4.96},{period:'2026-08',value:5.46},
+  {period:'2026-09',value:6.29},{period:'2026-10',value:6.25},{period:'2026-11',value:6.10},{period:'2026-12',value:5.79},
+  {period:'2027-01',value:5.55},{period:'2027-02',value:5.34},{period:'2027-03',value:5.22},{period:'2027-04',value:5.09},
+  {period:'2027-05',value:5.04},{period:'2027-06',value:4.97},{period:'2027-07',value:4.93},{period:'2027-08',value:4.90},
+  {period:'2027-09',value:4.89},{period:'2027-10',value:4.86},{period:'2027-11',value:4.84},{period:'2027-12',value:4.72}
 ];
-// Regional fallback — EIA weekly on-highway diesel, week of 2026-08-31.
+// Regional fallback — EIA weekly on-highway diesel, week of 2026-11-30.
 // Source: eia.gov/petroleum/gasdiesel (release 2026-09-01). Refresh this when
 // the quarter's report is prepared; it is what renders if the EIA call fails.
 const FALLBACK_REGIONS = [
-  {area:'SCA',value:7.218},{area:'R50',value:6.497},{area:'NUS',value:5.599},
-  {area:'R20',value:5.571},{area:'R40',value:5.555},{area:'R10',value:5.448},{area:'R30',value:5.360}
+  {area:'SCA',value:7.184},{area:'R50',value:6.501},{area:'R40',value:5.528},
+  {area:'NUS',value:5.474},{area:'R10',value:5.449},{area:'R20',value:5.388},
+  {area:'R30',value:5.104}
 ];
 
 function buildUrl(base, params) {
