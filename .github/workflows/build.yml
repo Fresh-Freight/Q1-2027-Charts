@@ -120,16 +120,50 @@ jobs:
       # Commit refreshed source data (cached in-repo)
       # ─────────────────────────────────────────────────────────────
       - name: Commit refreshed data
+        # Caching the refreshed JSON back into the repo is a convenience so each
+        # run is diffable. It must never block publishing, and it used to: the
+        # push had no retry, so if the branch moved between this run's checkout
+        # and its push -- which happens whenever two runs land close together --
+        # the push was rejected, this step failed, the build job failed, and
+        # `deploy` was skipped. The site then silently did not update behind a
+        # red X that looked cosmetic. Run #6 on 2026-12-07 died exactly this way.
+        #
+        # On rejection we REPLAY rather than rebase: a plain (mixed) `git reset`
+        # onto the updated branch points HEAD and the index at it while leaving
+        # this run's freshly fetched files in the working tree, so re-adding
+        # just charts/*/data/*.json remakes the commit on the new base with
+        # nothing else in it. That cannot conflict, which matters because the
+        # likely collision is two runs both regenerating the same JSON -- a
+        # rebase of that always conflicts. These files are regenerated
+        # artifacts, so the newest fetch winning is the correct resolution.
+        #
+        # The reset must NOT be --soft. A soft reset keeps the stale index, so
+        # every file another commit changed in the meantime gets re-committed
+        # at its old content -- silently reverting someone else's push. Tested:
+        # it does exactly that.
+        #
+        # If it still will not land after three tries, warn and exit 0 so the
+        # charts publish anyway; the next run refetches from USDA regardless.
         run: |
+          BRANCH="${{ github.ref_name }}"
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add charts/*/data/*.json
-          if git diff --cached --quiet; then
-            echo "No data changes to commit"
-          else
+          for attempt in 1 2 3; do
+            git add charts/*/data/*.json
+            if git diff --cached --quiet; then
+              echo "No data changes to commit"
+              exit 0
+            fi
             git commit -m "Refresh chart data from source [skip ci]"
-            git push origin HEAD:${{ github.ref_name }}
-          fi
+            if git push origin "HEAD:$BRANCH"; then
+              echo "Pushed refreshed data (attempt $attempt)"
+              exit 0
+            fi
+            echo "Push rejected on attempt $attempt; replaying this run's data onto origin/$BRANCH"
+            git fetch origin "$BRANCH" || true
+            git reset "origin/$BRANCH"
+          done
+          echo "::warning::Could not push refreshed chart data after 3 attempts. The site still publishes; the cached JSON is one run behind and the next run will refresh it."
 
       - uses: actions/upload-pages-artifact@v3
         with:
