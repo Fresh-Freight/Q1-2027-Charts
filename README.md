@@ -16,6 +16,7 @@ Seeded from **Q4-Reefer-Perishable-Forecast-Charts-2026**. The Q4 repo stays as 
 | `charts/climate-map` | NOAA CPC seasonal outlook | NOAA CPC | ✅ JFM 2027 contours pulled 2026-12-03 |
 | `charts/reefer-rates` | Spot vs. contract reefer rates | DAT iQ (hand-entered) | ✅ Jan–Nov 2026, pulled 2026-12-03 |
 | `charts/reefer-load-to-truck-ratio` | Reefer load-to-truck ratio | DAT Trendlines (hand-entered) | ✅ 2024/2025/2026 thru Nov, pulled 2026-12-03 |
+| `charts/fmcsa-new-carriers` | New carrier entrants & share hauling refrigerated food | FMCSA Company Census File (Socrata `az4n-8mr2`) | ✅ Jan 2023–Nov 2026, pulled 2026-12-09 |
 
 The Q4-only charts (`christmas-tree-map`, `turkey-map`) were not carried over. They remain in the Q4 2026 repo.
 
@@ -23,12 +24,13 @@ Charts fall into three shapes: **fetched at build time** (Python — commodity h
 
 ## Keeping the data current
 
-All six charts are on Q1 2027 data as of 2026-12-03. They do not all stay that way by themselves:
+The six original charts are on Q1 2027 data as of 2026-12-03, and `fmcsa-new-carriers` is on a 2026-12-09 pull. They do not all stay that way by themselves:
 
 - **`usda-commodity-heatmap`, `usda-truck-availability`** — refetch from USDA on every workflow run. Nothing to do.
 - **`diesel-price-outlook`** — calls EIA in the browser on page load, so it is current whenever someone opens it. Its baked fallback (used only when EIA is unreachable) was refreshed 2026-12-03 and will drift.
 - **`climate-map`** — a committed data pull. CPC reissues monthly; re-pull if a newer JFM 2027 outlook lands before publication.
 - **`reefer-rates`, `reefer-load-to-truck-ratio`** — hand-transcribed from a paid DAT subscription with no public API, so they cannot be automated. **Re-pull both close to publication**: each currently ends at November 2026, and December closes soon.
+- **`fmcsa-new-carriers`** — a static page with its monthly counts pasted in; the workflow does not refetch it. Run `scripts/pull_fmcsa.py` and paste the `ROWS` block it prints. **Re-pull before each publish**: late registrations post under their original month, so the latest two or three months keep rising between pulls.
 
 Each chart's README has its exact source, the marked edit block, and the gotchas for reading values out of DAT.
 

@@ -92,6 +92,15 @@ jobs:
           cp charts/reefer-load-to-truck-ratio/index.html docs/reefer-load-to-truck-ratio/index.html
 
       # ─────────────────────────────────────────────────────────────
+      # fmcsa-new-carriers  (static; FMCSA Census counts pasted from
+      # scripts/pull_fmcsa.py — the page reads nothing but itself)
+      # ─────────────────────────────────────────────────────────────
+      - name: Stage — fmcsa-new-carriers
+        run: |
+          mkdir -p docs/fmcsa-new-carriers
+          cp charts/fmcsa-new-carriers/index.html docs/fmcsa-new-carriers/index.html
+
+      # ─────────────────────────────────────────────────────────────
       # diesel-price-outlook  (EIA v2; key injected into the staged copy)
       # ─────────────────────────────────────────────────────────────
       - name: Stage — diesel-price-outlook
