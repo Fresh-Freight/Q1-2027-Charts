@@ -44,7 +44,7 @@ jobs:
           cp charts/usda-commodity-heatmap/docs/index.html docs/usda-commodity-heatmap/index.html
 
       # ─────────────────────────────────────────────────────────────
-      # climate-map  (static site; NOAA CPC JFM 2027 seasonal outlook)
+      # climate-map  (static site; NOAA CPC DJF 2026-2027 seasonal outlook)
       # ─────────────────────────────────────────────────────────────
       - name: Stage — climate-map
         run: |

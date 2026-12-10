@@ -13,7 +13,7 @@ Seeded from **Q4-Reefer-Perishable-Forecast-Charts-2026**. The Q4 repo stays as 
 | `charts/usda-commodity-heatmap` | Q1 reefer volume heat map by USDA region | USDA AMS (Socrata `rfpn-7etz`) | ✅ re-windowed to Q1; refreshes in CI |
 | `charts/usda-truck-availability` | Q1 reefer truck availability by USDA region | USDA AMS (Socrata `acar-e3r8`) | ✅ re-windowed to Q1; refreshes in CI |
 | `charts/diesel-price-outlook` | Diesel actuals vs. STEO forecast | EIA v2 API | ✅ fetches at page load; no change needed |
-| `charts/climate-map` | NOAA CPC seasonal outlook | NOAA CPC | ✅ JFM 2027 contours pulled 2026-12-03 |
+| `charts/climate-map` | NOAA CPC seasonal outlook | NOAA CPC | ✅ DJF 2026–27 (Dec–Feb) contours pulled 2026-12-10 |
 | `charts/reefer-rates` | Spot vs. contract reefer rates | DAT iQ (hand-entered) | ✅ Jan–Nov 2026, pulled 2026-12-03 |
 | `charts/reefer-load-to-truck-ratio` | Reefer load-to-truck ratio | DAT Trendlines (hand-entered) | ✅ 2024/2025/2026 thru Nov, pulled 2026-12-03 |
 | `charts/fmcsa-new-carriers` | New carrier entrants & share hauling refrigerated food | FMCSA Company Census File (Socrata `az4n-8mr2`) | ✅ Jan 2023–Nov 2026, pulled 2026-12-09 |
@@ -28,7 +28,7 @@ The six original charts are on Q1 2027 data as of 2026-12-03, and `fmcsa-new-car
 
 - **`usda-commodity-heatmap`, `usda-truck-availability`** — refetch from USDA on every workflow run. Nothing to do.
 - **`diesel-price-outlook`** — calls EIA in the browser on page load, so it is current whenever someone opens it. Its baked fallback (used only when EIA is unreachable) was refreshed 2026-12-03 and will drift.
-- **`climate-map`** — a committed data pull. CPC reissues monthly; re-pull if a newer JFM 2027 outlook lands before publication.
+- **`climate-map`** — a committed data pull. It shows the Dec 2026–Feb 2027 outlook from the 2026-11-19 issuance, which is the last one CPC makes for that season; after the mid-December reissue the nearest season on offer is Jan–Mar.
 - **`reefer-rates`, `reefer-load-to-truck-ratio`** — hand-transcribed from a paid DAT subscription with no public API, so they cannot be automated. **Re-pull both close to publication**: each currently ends at November 2026, and December closes soon.
 - **`fmcsa-new-carriers`** — a static page with its monthly counts pasted in; the workflow does not refetch it. Run `scripts/pull_fmcsa.py` and paste the `ROWS` block it prints. **Re-pull before each publish**: late registrations post under their original month, so the latest two or three months keep rising between pulls.
 

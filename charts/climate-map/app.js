@@ -1,4 +1,4 @@
-// NOAA JFM 2027 (Jan–Mar) Climate Outlook map
+// NOAA DJF 2026-2027 (Dec–Feb) Climate Outlook map
 // NOTE: the season also appears hardcoded in index.html (<title>, <h1> and the
 // map's aria-label). The subtitle under the heading is driven by
 // data/outlook-meta.json; those three are not. Update them together.
