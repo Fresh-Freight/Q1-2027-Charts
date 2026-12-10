@@ -1,9 +1,12 @@
-# New Carrier Entrants & Share Hauling Refrigerated Food — FMCSA
+# New Carriers Hauling Refrigerated Food vs. All Others — FMCSA
 
-Monthly bar chart of **new interstate for-hire carrier entrants** (gray bars, left
-axis) with the **share of those entrants that list refrigerated food as cargo**
-(orange line, right axis, %). January 2023 through the last closed month. Four
-stat boxes compare the same Jan–[last month] span for each year.
+Two bar panels on one monthly timeline, January 2023 through the last closed month:
+
+- **Top:** one stacked bar per month. The full bar is that month's **new interstate
+  for-hire carrier entrants**; the orange base is the part that **lists refrigerated
+  food as cargo**, and the gray remainder is everyone else.
+- **Bottom:** that orange part as a **share of the month's entrants** (%), on its own
+  scale, because at true size it is too thin to read month to month.
 
 This chart is one subfolder of the **Q1-2027-Charts** monorepo. It's a static page
 (no build step); the repo workflow copies it into `docs/fmcsa-new-carriers/`, so it
@@ -52,10 +55,13 @@ The partial current month (Dec 2026: 1,533 / 41 through Dec 8) is kept in the CS
 1. Run `python3 scripts/pull_fmcsa.py` — writes a new dated CSV to `data/` and prints
    a ready-to-paste `ROWS` block (closed months only).
 2. In `index.html`, replace the `ROWS` block and update `PULL_DATE`. Nothing else
-   changes: stat boxes, the Jan–[month] span and the source line derive from `ROWS`.
-3. Axes are fixed at 0–12,000 (left) and 0–12% (right). Widen if a month exceeds them.
+   changes: both panels derive from `ROWS`. `PULL_DATE` is not shown on the page; it
+   records which pull the rows came from.
+3. Axes are fixed at 0–10,000 (top panel) and 0–12% (share panel). Widen one if a
+   month exceeds it (the highest so far are 9,838 entrants, Mar 2023, and 9.8%,
+   Jan 2023).
 
 ## Stack
 
-Chart.js 4.4.7 (CDN), plain HTML/CSS. Fonts: Montserrat / Open Sans. Colors: bars
-`#cfd5da`, line `#ec7700` (Fresh Freight orange).
+Chart.js 4.4.7 (CDN), plain HTML/CSS. Fonts: Montserrat / Open Sans. Colors: refrigerated
+food `#ec7700` (Fresh Freight orange), all other entrants `#cfd5da`.

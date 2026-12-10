@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Carrier Entrants &amp; Share Hauling Refrigerated Food</title>
+<title>New Carriers Hauling Refrigerated Food vs. All Others</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
@@ -13,44 +13,42 @@
   .container { max-width: 1060px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 24px 28px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04); }
   h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; color: #1a1a1a; margin-bottom: 4px; }
   .subtitle { font-size: 13px; color: #888; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #eef0f2; }
-  .stats { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-  .stat { flex: 1 1 0; min-width: 120px; background: #f7f8f9; border-radius: 8px; padding: 10px 12px; }
-  .stat-year { font-size: 11px; color: #888; font-weight: 600; letter-spacing: .02em; }
-  .stat-row { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
-  .stat-val { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; color: #1a1a1a; }
-  .stat-sub { font-size: 12px; color: #888; }
-  .stat.now .stat-val { color: #ec7700; }
-  .stat-note { font-size: 11px; color: #999; }
   .legend-row { display: flex; gap: 20px; margin-bottom: 12px; flex-wrap: wrap; }
   .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #777; }
   .sw-bar { width: 12px; height: 12px; border-radius: 2px; background: #cfd5da; }
-  .sw-line { width: 24px; height: 3px; border-radius: 2px; background: #ec7700; }
-  .chart-wrap { position: relative; width: 100%; height: 320px; }
+  .sw-food { width: 12px; height: 12px; border-radius: 2px; background: #ec7700; }
+  .panel-title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12px; color: #555; margin-bottom: 4px; }
+  .chart-wrap { position: relative; width: 100%; height: 232px; }
+  .chart-wrap.share { height: 132px; }
+  .panel-gap { height: 14px; }
   .source { margin-top: 12px; padding-top: 10px; border-top: 1px solid #eef0f2; font-size: 11px; color: #aaa; }
   @media (max-width: 640px) {
     .container { padding: 16px 14px 14px; border-radius: 0; }
     h1 { font-size: 18px; }
     .subtitle { font-size: 12px; }
-    .stat-val { font-size: 18px; }
     .legend-item { font-size: 11px; }
-    .chart-wrap { height: 260px; }
+    .chart-wrap { height: 170px; }
+    .chart-wrap.share { height: 110px; }
     .source { font-size: 10px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>New Carrier Entrants &amp; Share Hauling Refrigerated Food</h1>
-  <div class="subtitle">New interstate for-hire carriers registered each month, and the share that list refrigerated food as cargo</div>
+  <h1>New Carriers Hauling Refrigerated Food vs. All Others</h1>
+  <div class="subtitle">New interstate for-hire carriers registered each month, split by whether they list refrigerated food as cargo</div>
 
-  <div class="stats" id="stats"></div>
 
+  <div class="panel-title">New carrier entrants per month</div>
   <div class="legend-row">
-    <div class="legend-item"><span class="sw-bar"></span> New carrier entrants (left axis)</div>
-    <div class="legend-item"><span class="sw-line"></span> Share hauling refrigerated food (right axis)</div>
+    <div class="legend-item"><span class="sw-food"></span> Hauling refrigerated food</div>
+    <div class="legend-item"><span class="sw-bar"></span> All other new carriers</div>
   </div>
-
   <div class="chart-wrap"><canvas id="carrierChart"></canvas></div>
+
+  <div class="panel-gap"></div>
+  <div class="panel-title">Share of new entrants hauling refrigerated food</div>
+  <div class="chart-wrap share"><canvas id="shareChart"></canvas></div>
 
   <div class="source" id="source"></div>
 </div>
@@ -62,7 +60,7 @@
 // data/fmcsa_new_interstate_carriers_by_month_<date>.csv (FMCSA Company Census
 // File, az4n-8mr2). Partial current month stays OFF the chart.
 // ---------------------------------------------------------------------------
-const PULL_DATE = '2026-12-09';
+const PULL_DATE = '2026-12-09';  // not shown on the page; records which pull ROWS came from
 const ROWS = [
   ['2023-01',9463,928],['2023-02',8595,812],['2023-03',9838,907],['2023-04',7664,744],['2023-05',7960,734],['2023-06',7340,695],
   ['2023-07',6908,665],['2023-08',8065,737],['2023-09',6998,666],['2023-10',6891,612],['2023-11',6092,517],['2023-12',5589,495],
@@ -76,39 +74,46 @@ const ROWS = [
 // --- derived; no need to touch below -----------------------------------------
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const labels = ROWS.map(r => { const [y, m] = r[0].split('-'); return MON[+m - 1] + ' ' + y.slice(2); });
-const total = ROWS.map(r => r[1]);
+const food = ROWS.map(r => r[2]);
+const other = ROWS.map(r => r[1] - r[2]);
 const share = ROWS.map(r => +(100 * r[2] / r[1]).toFixed(2));
 
-// Stat boxes compare the same months each year: Jan through the last closed month.
-const last = ROWS[ROWS.length - 1][0];
-const lastYear = last.slice(0, 4), lastMonth = +last.slice(5);
-const span = 'Jan&ndash;' + MON[lastMonth - 1];
-const years = [...new Set(ROWS.map(r => r[0].slice(0, 4)))];
-const statsEl = document.getElementById('stats');
-years.forEach(function (y) {
-  let t = 0, f = 0;
-  ROWS.forEach(function (r) { if (r[0].slice(0, 4) === y && +r[0].slice(5) <= lastMonth) { t += r[1]; f += r[2]; } });
-  const div = document.createElement('div');
-  div.className = 'stat' + (y === lastYear ? ' now' : '');
-  div.innerHTML = '<div class="stat-year">' + y + ' (' + span + ')</div>' +
-    '<div class="stat-row"><span class="stat-val">' + (100 * f / t).toFixed(1) + '%</span>' +
-    '<span class="stat-sub">of ' + t.toLocaleString() + '</span></div>' +
-    '<div class="stat-note">new entrants haul refrigerated food</div>';
-  statsEl.appendChild(div);
-});
-document.getElementById('source').innerHTML =
-  'Source: FMCSA Company Census File, pulled ' + PULL_DATE + '. Interstate for-hire carriers by registration month; ' +
-  'refrigerated food = carriers listing it as cargo. Boxes compare ' + span + ' of each year. Recent months may rise slightly as late registrations post.';
+document.getElementById('source').textContent = 'Source: FMCSA Company Census File';
+
+// Two panels on one timeline, each with a single axis.
+//   Top:    one stacked bar per month. The full bar is that month's new
+//           entrants; the orange base is the part hauling refrigerated food.
+//   Bottom: that orange part as a percent of the bar, on its own 0-12% scale,
+//           because at true size it is too thin to read month to month.
+const FONT = { family: 'Open Sans', size: 11, weight: '500' };
+const TOOLTIP = {
+  backgroundColor: '#fff', titleColor: '#1a1a1a', bodyColor: '#1a1a1a', borderColor: '#eef0f2', borderWidth: 1,
+  cornerRadius: 8, padding: 12, boxPadding: 4,
+  titleFont: { family: 'Open Sans', size: 12, weight: '600' }, bodyFont: { family: 'Open Sans', size: 13, weight: '500' },
+};
+// Same pixel width for both value axes, so the months line up between panels.
+const AXIS_W = 52;
+function xScale(showLabels) {
+  return { stacked: true, grid: { display: false }, border: { display: false },
+    ticks: { display: showLabels, font: FONT, color: '#aaa', autoSkip: false, maxRotation: 0,
+      callback: function (v, i) { return (i % (this.chart.width < 720 ? 6 : 3) === 0) ? labels[i] : ''; } } };
+}
+function yScale(max, step, fmt) {
+  return { stacked: true, position: 'left', min: 0, max: max, afterFit: function (s) { s.width = AXIS_W; },
+    ticks: { stepSize: step, font: FONT, color: '#aaa', callback: fmt },
+    grid: { color: '#f0f0f0' }, border: { display: false } };
+}
+const BAR = { barPercentage: 0.85, categoryPercentage: 0.9 };
 
 new Chart(document.getElementById('carrierChart').getContext('2d'), {
+  type: 'bar',
   data: {
     labels: labels,
     datasets: [
-      { type: 'line', label: 'Share hauling refrigerated food', data: share, yAxisID: 'y2',
-        borderColor: '#ec7700', backgroundColor: '#ec7700', pointRadius: 0, pointHoverRadius: 5,
-        pointBackgroundColor: '#fff', pointBorderColor: '#ec7700', borderWidth: 2.5, tension: 0.25, order: 1 },
-      { type: 'bar', label: 'New carrier entrants', data: total, yAxisID: 'y',
-        backgroundColor: '#cfd5da', hoverBackgroundColor: '#b6bec5', borderRadius: 2, barPercentage: 0.85, categoryPercentage: 0.9, order: 2 },
+      Object.assign({ label: 'Hauling refrigerated food', data: food,
+        backgroundColor: '#ec7700', hoverBackgroundColor: '#c96500' }, BAR),
+      Object.assign({ label: 'All other new carriers', data: other,
+        backgroundColor: '#cfd5da', hoverBackgroundColor: '#b6bec5', borderRadius: { topLeft: 2, topRight: 2 } }, BAR),
     ],
   },
   options: {
@@ -116,29 +121,43 @@ new Chart(document.getElementById('carrierChart').getContext('2d'), {
     interaction: { mode: 'index', intersect: false },
     plugins: {
       legend: { display: false },
-      tooltip: {
-        backgroundColor: '#fff', titleColor: '#1a1a1a', bodyColor: '#1a1a1a', borderColor: '#eef0f2', borderWidth: 1,
-        cornerRadius: 8, padding: 12, boxPadding: 4,
-        titleFont: { family: 'Open Sans', size: 12, weight: '600' }, bodyFont: { family: 'Open Sans', size: 13, weight: '500' },
+      tooltip: Object.assign({}, TOOLTIP, {
         callbacks: {
           label: function (item) {
-            return item.dataset.yAxisID === 'y2'
-              ? item.dataset.label + ': ' + item.raw.toFixed(1) + '%'
-              : item.dataset.label + ': ' + item.raw.toLocaleString();
+            const pct = 100 * item.raw / ROWS[item.dataIndex][1];
+            return item.dataset.label + ': ' + item.raw.toLocaleString() + ' (' + pct.toFixed(1) + '%)';
           },
-          afterBody: function (items) { return 'Refrigerated food carriers: ' + ROWS[items[0].dataIndex][2].toLocaleString(); },
         },
-      },
+      }),
     },
-    scales: {
-      x: { grid: { display: false }, border: { display: false },
-        ticks: { font: { family: 'Open Sans', size: 11, weight: '500' }, color: '#aaa', autoSkip: false, maxRotation: 0,
-          callback: function (v, i) { return (i % 3 === 0) ? labels[i] : ''; } } },
-      y: { position: 'left', min: 0, max: 12000, ticks: { stepSize: 2000, font: { family: 'Open Sans', size: 11, weight: '500' }, color: '#aaa',
-          callback: function (v) { return v.toLocaleString(); } }, grid: { color: '#f0f0f0' }, border: { display: false } },
-      y2: { position: 'right', min: 0, max: 12, ticks: { stepSize: 2, font: { family: 'Open Sans', size: 11, weight: '500' }, color: '#ec7700',
-          callback: function (v) { return v + '%'; } }, grid: { display: false }, border: { display: false } },
+    scales: { x: xScale(false), y: yScale(10000, 2000, function (v) { return v.toLocaleString(); }) },
+  },
+});
+
+new Chart(document.getElementById('shareChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: labels,
+    datasets: [
+      Object.assign({ label: 'Share hauling refrigerated food', data: share,
+        backgroundColor: '#ec7700', hoverBackgroundColor: '#c96500', borderRadius: { topLeft: 2, topRight: 2 } }, BAR),
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: Object.assign({}, TOOLTIP, {
+        callbacks: {
+          label: function (item) {
+            const r = ROWS[item.dataIndex];
+            return item.raw.toFixed(1) + '% (' + r[2].toLocaleString() + ' of ' + r[1].toLocaleString() + ')';
+          },
+        },
+      }),
     },
+    scales: { x: xScale(true), y: yScale(12, 4, function (v) { return v + '%'; }) },
   },
 });
 </script>
